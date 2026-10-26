@@ -1,0 +1,116 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  font-family: 'Inter', Arial, Helvetica, sans-serif;
+}
+
+@layer base {
+  :root {
+    --background: 228 82% 6.5%;
+    --foreground: 210 40% 98%;
+    --muted: 228 70% 15%;
+    --muted-foreground: 210 30% 75%;
+    --popover: 228 80% 5%;
+    --popover-foreground: 210 40% 98%;
+    --card: 228 75% 10%;
+    --card-foreground: 210 40% 98%;
+    --border: 228 60% 20%;
+    --input: 228 70% 12%;
+    --primary: 182 100% 74.5%;
+    --primary-foreground: 228 80% 10%;
+    --secondary: 228 50% 25%;
+    --secondary-foreground: 210 40% 98%;
+    --accent: 146 62% 55.3%;
+    --accent-foreground: 228 80% 10%;
+    --accent-lime: 75 100% 70%;
+    --destructive: 0 70% 50%;
+    --destructive-foreground: 0 0% 100%;
+    --ring: 182 100% 60%;
+    
+    /* New Tokens for Grid Rebuild */
+    --card-mint: 158 33% 90%;
+    --border-glow: 190 90% 50%;
+    --card-teal: 181 84% 23%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+.font-headline {
+  font-family: 'Space Grotesk', 'Inter', sans-serif;
+}
+
+@keyframes gentle-fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-section-in {
+  animation: gentle-fade-in-up 0.8s ease-out forwards;
+  animation-timeline: view();
+  animation-range-start: entry 10%;
+  animation-range-end: entry 40%;
+  opacity: 0;
+}
+
+@keyframes text-glow {
+  0%, 100% { text-shadow: 0 0 8px hsl(var(--primary) / 0.3); }
+  50% { text-shadow: 0 0 16px hsl(var(--primary) / 0.5); }
+}
+
+.animate-text-glow {
+    animation: text-glow 4s ease-in-out infinite;
+}
+
+@keyframes float-subtle {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0px); }
+}
+.animate-float-subtle {
+  animation: float-subtle 6s ease-in-out infinite;
+}
+
+/* Specific staggered animation for hero text */
+@keyframes hero-text-in {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-hero-in {
+  animation: hero-text-in 0.6s ease-out forwards;
+  opacity: 0;
+}
+
+.animation-delay-200 {
+  animation-delay: 200ms;
+}
+.animation-delay-400 {
+  animation-delay: 400ms;
+}
+.animation-delay-600 {
+  animation-delay: 600ms;
+}
