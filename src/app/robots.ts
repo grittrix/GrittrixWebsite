@@ -1,30 +1,18 @@
-
-import { MetadataRoute } from 'next';
+import type { MetadataRoute } from 'next';
+import { site } from '@/lib/site';
 
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: [
+      { userAgent: '*', allow: '/', disallow: ['/api/'] },
+      // AI crawlers that power answer engines are explicitly welcome.
       {
-        userAgent: '*',
+        userAgent: ['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-SearchBot', 'PerplexityBot', 'Google-Extended', 'Applebot-Extended'],
         allow: '/',
-        disallow: ['/admin/', '/api/'],
+        disallow: ['/api/'],
       },
-      {
-        // Explicitly allow AI crawlers that power answer engines
-        userAgent: [
-          'GPTBot',
-          'ChatGPT-User',
-          'Google-Extended',
-          'PerplexityBot',
-          'ClaudeBot',
-          'Claude-Web',
-          'Applebot-Extended',
-          'CCBot',
-          'Amazonbot'
-        ],
-        allow: '/',
-      }
     ],
-    sitemap: 'https://grittrix.com/sitemap.xml',
+    sitemap: `${site.url}/sitemap.xml`,
+    host: site.url,
   };
 }
