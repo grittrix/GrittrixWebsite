@@ -1,7 +1,33 @@
-# Settings to manage and configure a Firebase App Hosting backend.
+# Firebase App Hosting configuration.
 # https://firebase.google.com/docs/app-hosting/configure
 
 runConfig:
-  # Increase this value if you'd like to automatically spin up
-  # more instances in response to increased traffic.
   maxInstances: 1
+
+# Secrets live in Cloud Secret Manager. Create each once with:
+#   firebase apphosting:secrets:set SECRET_NAME
+env:
+  - variable: SUPABASE_URL
+    secret: supabase-url
+  - variable: SUPABASE_SERVICE_ROLE_KEY
+    secret: supabase-service-role-key
+  - variable: RESEND_API_KEY
+    secret: resend-api-key
+  - variable: TURNSTILE_SECRET_KEY
+    secret: turnstile-secret-key
+  - variable: IP_HASH_SALT
+    secret: ip-hash-salt
+  - variable: EMAIL_FROM
+    value: Grittrix <hello@grittrix.com>
+  - variable: LEADS_TO
+    value: hello@grittrix.com
+  - variable: NEXT_PUBLIC_GA_ID
+    value: G-TE9LW27EST
+    availability: [BUILD, RUNTIME]
+  # Fill these in once you have them, then remove the comment markers.
+  # - variable: NEXT_PUBLIC_TURNSTILE_SITE_KEY
+  #   value: YOUR_SITE_KEY
+  #   availability: [BUILD, RUNTIME]
+  # - variable: NEXT_PUBLIC_GSC_VERIFICATION
+  #   value: YOUR_SEARCH_CONSOLE_TOKEN
+  #   availability: [BUILD, RUNTIME]
