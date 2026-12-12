@@ -1,114 +1,136 @@
-
-import * as React from 'react';
-import type { Metadata } from 'next';
-import { notFound } from 'next/navigation';
-import { PageHeader } from '@/components/PageHeader';
-import { servicesList } from '@/lib/servicesData';
 import Link from 'next/link';
-import { Button } from '@/components/ui/button';
-import { ArrowRight, LayoutDashboard, TrendingUp, Activity, MonitorSmartphone, CloudCog, Cable, DatabaseZap, UsersRound, HelpCircle } from 'lucide-react';
-import type { ElementType } from 'react';
+import { notFound } from 'next/navigation';
+import { CtaBand, FaqList, JsonLd, PageHero } from '@/components/ui';
+import { Magnetic, Reveal } from '@/components/motion';
+import { getService, services } from '@/lib/services';
+import { serviceStartingPrices, formatUGX, formatUSD, toUGX } from '@/lib/pricing';
+import { breadcrumbSchema, faqSchema, graph, serviceSchema } from '@/lib/schema';
+import { pageMeta } from '@/lib/seo';
 
-const iconMap: { [key: string]: ElementType } = {
-  LayoutDashboard,
-  TrendingUp,
-  Activity,
-  MonitorSmartphone,
-  CloudCog,
-  Cable,
-  DatabaseZap,
-  UsersRound,
-};
+export const dynamicParams = false;
 
-// Dummy data for related services/products, as this wasn't defined
-const relatedContent: Record<string, {name: string, href: string}[]> = {
-  'ai-dashboards': [{ name: 'Grittrix Retail™', href: '/products/Retail' }, { name: 'Grittrix Health™', href: '/products/Health' }],
-  'forecasting': [{ name: 'Grittrix Retail™', href: '/products/Retail' }, { name: 'Grittrix Agro™', href: '/products/Agro' }],
-  'prediction-models': [{ name: 'Grittrix Health™', href: '/products/Health' }, { name: 'Grittrix Agro™', href: '/products/Agro' }],
-  'custom-applications': [{ name: 'Web/App Design Services', href: '/design-services' }],
-  'cloud-services': [{ name: 'Hosting Plans', href: '/hosting' }],
-  'integrations': [{ name: 'Custom Web & Mobile Applications', href: '/services/custom-applications' }],
-  'data-analytics-services': [{ name: 'AI Dashboards & Reporting Tools', href: '/services/ai-dashboards' }],
-  'training-support': [{ name: 'Contact Us', href: '/contact' }],
-};
-
-interface ServiceDetailPageProps {
-  params: { slug: string };
+export function generateStaticParams() {
+  return services.map((s) => ({ slug: s.slug }));
 }
 
-export async function generateMetadata({ params }: ServiceDetailPageProps): Promise<Metadata> {
-  const { slug } = params;
-  const service = servicesList.find((s) => s.detailsUrl === `/services/${slug}`);
-
-  if (!service) {
-    return { title: 'Service Not Found | Grittrix AI Solutions' };
-  }
-
-  return {
-    title: `${service.title} | Grittrix AI Services`,
-    description: service.description,
-  };
+export function generateMetadata({ params }: { params: { slug: string } }) {
+  const s = getService(params.slug);
+  if (!s) return {};
+  return pageMeta({ title: s.title, description: s.description, path: `/services/${s.slug}` });
 }
 
-export async function generateStaticParams() {
-  return servicesList
-    .filter(service => service.detailsUrl)
-    .map((service) => ({
-      slug: service.detailsUrl!.replace('/services/', ''),
-    }));
-}
+export default function ServicePage({ params }: { params: { slug: string } }) {
+  const s = getService(params.slug);
+  if (!s) notFound();
 
-export default function ServiceDetailPage({ params }: ServiceDetailPageProps) {
-  const { slug } = params;
-  const service = servicesList.find((s) => s.detailsUrl === `/services/${slug}`);
-  if (!service) notFound();
-
-  const IconComponent = iconMap[service.icon] || HelpCircle;
-  const relatedLinks = relatedContent[slug] || [];
-
-  const breadcrumbs = [
-    { name: 'Services', href: '/services' },
-    { name: service.title },
+  const crumbs = [
+    { name: 'Home', path: '/' },
+    { name: 'Services', path: '/services' },
+    { name: s.name, path: `/services/${s.slug}` },
   ];
+  const from = serviceStartingPrices[s.slug];
+  const others = services.filter((o) => o.slug !== s.slug);
 
   return (
     <>
-      <PageHeader
-        title={service.title}
-        description="Detailed information about our AI-powered service."
-        breadcrumbs={breadcrumbs}
-      />
-      <section className="py-16 md:py-24">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-4xl">
-          <div className="grid md:grid-cols-2 gap-12 items-center">
-            <div className="relative aspect-square rounded-lg overflow-hidden shadow-xl bg-card flex items-center justify-center">
-               <IconComponent className="h-32 w-32 text-primary" />
-            </div>
-            <div>
-              <h2 className="text-3xl font-bold font-headline text-primary mb-4">{service.title}</h2>
-              <p className="text-lg text-foreground/80 leading-relaxed mb-8">{service.description} We provide comprehensive support and integration to ensure this service delivers maximum value to your operations.</p>
-              <Button asChild size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground">
-                <Link href={`/contact?subject=${encodeURIComponent('Inquiry about ' + service.title)}`}>
-                  Get Started <ArrowRight className="ml-2 h-5 w-5" />
-                </Link>
-              </Button>
-            </div>
-          </div>
+      <JsonLd data={graph(serviceSchema(s), faqSchema(s.faqs), breadcrumbSchema(crumbs))} />
+      <PageHero crumbs={crumbs} eyebrow={s.name} title={s.h1} lead={s.intro}>
+        <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center">
+          <Magnetic>
+            <Link href={`/estimate?service=${s.slug}`} className="btn-primary w-full sm:w-auto">
+              Get an estimate <span aria-hidden="true">→</span>
+            </Link>
+          </Magnetic>
+          <p className="font-mono text-sm text-muted-ink sm:ml-4">
+            {from ? `From ${formatUGX(toUGX(from))} (${formatUSD(from)})` : 'Quoted after a free consultation'}
+          </p>
+        </div>
+      </PageHero>
 
-          {relatedLinks.length > 0 && (
-            <div className="mt-16 md:mt-24">
-              <h3 className="text-2xl font-bold font-headline text-primary mb-6 text-center">Related Products & Services</h3>
-              <div className="flex flex-wrap justify-center gap-4">
-                {relatedLinks.map((link) => (
-                  <Button asChild variant="outline" key={link.name}>
-                    <Link href={link.href}>{link.name}</Link>
-                  </Button>
-                ))}
-              </div>
-            </div>
-          )}
+      <section className="section on-cream">
+        <div className="container grid gap-16 lg:grid-cols-2">
+          <Reveal>
+            <p className="eyebrow">Who it is for</p>
+            <ul className="mt-6 space-y-4">
+              {s.forWho.map((w) => (
+                <li key={w} className="flex gap-3 text-lg leading-relaxed">
+                  <span className="mt-2.5 h-2 w-2 shrink-0 rounded-full bg-orange-deep" aria-hidden="true" />
+                  {w}
+                </li>
+              ))}
+            </ul>
+          </Reveal>
+          <Reveal delay={0.1}>
+            <p className="eyebrow">What is included</p>
+            <ul className="mt-6 space-y-4">
+              {s.included.map((w) => (
+                <li key={w} className="flex gap-3 text-lg leading-relaxed">
+                  <span className="font-mono text-orange-deep" aria-hidden="true">✓</span>
+                  {w}
+                </li>
+              ))}
+            </ul>
+          </Reveal>
         </div>
       </section>
+
+      <section className="section bg-ink">
+        <div className="container grid gap-12 lg:grid-cols-3">
+          <Reveal>
+            <p className="eyebrow">Tech we use</p>
+            <ul className="mt-6 flex flex-wrap gap-2">
+              {s.tech.map((t) => (
+                <li key={t} className="rounded-lg border border-cream/15 px-3 py-1.5 font-mono text-sm text-cream/80">
+                  {t}
+                </li>
+              ))}
+            </ul>
+          </Reveal>
+          <Reveal delay={0.08}>
+            <p className="eyebrow">Typical outcome</p>
+            <p className="mt-6 text-xl leading-relaxed">{s.outcome}</p>
+          </Reveal>
+          <Reveal delay={0.16}>
+            <p className="eyebrow">See it in practice</p>
+            {s.proof ? (
+              <Link href={s.proof.href} className="link mt-6 inline-block text-lg">
+                {s.proof.label} →
+              </Link>
+            ) : (
+              <Link href={`/contact?type=consultation&service=${s.slug}`} className="link mt-6 inline-block text-lg">
+                Book a free consultation →
+              </Link>
+            )}
+          </Reveal>
+        </div>
+      </section>
+
+      <section className="section on-cream">
+        <div className="container grid gap-12 lg:grid-cols-[1fr_1.6fr]">
+          <div>
+            <p className="eyebrow">FAQ</p>
+            <h2 className="mt-4 text-h2">{s.name}: common questions</h2>
+          </div>
+          <FaqList faqs={s.faqs} />
+        </div>
+      </section>
+
+      <section className="border-t border-cream/10 bg-ink py-16">
+        <div className="container">
+          <p className="eyebrow">Other services</p>
+          <ul className="mt-6 flex flex-wrap gap-3">
+            {others.map((o) => (
+              <li key={o.slug}>
+                <Link href={`/services/${o.slug}`} className="btn-ghost min-h-[44px] py-2 text-sm">
+                  {o.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <CtaBand />
     </>
   );
 }

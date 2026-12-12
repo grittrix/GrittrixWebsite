@@ -1,0 +1,143 @@
+// Portfolio, team, careers and FAQs.
+import type { Faq } from './services';
+
+export type Work = { name: string; type: string; url: string; image: string };
+
+// Client websites built by Grittrix, carried over from the previous site.
+export const work: Work[] = [
+  { name: 'Sikyomu Doctors Hospital', type: 'Healthcare', url: 'https://www.sikyomudoctorshospital.com/', image: '/work/sikyomu.webp' },
+  { name: 'Institchu', type: 'E-commerce', url: 'https://institchu.com/', image: '/work/institchu.webp' },
+  { name: 'Songserm', type: 'Travel and booking', url: 'https://songserm.com/', image: '/work/songserm.webp' },
+  { name: 'Phincart', type: 'Marketplace', url: 'https://phincart.com/', image: '/work/phincart.webp' },
+  { name: 'Orchards of Hope Uganda', type: 'Children’s foundation', url: 'https://www.orchardsofhopeuganda.com/', image: '/work/orchards-of-hope.webp' },
+  { name: 'Wonder Christian Centre', type: 'Church', url: 'https://www.shapingdestinies.com/', image: '/work/wonder-christian-centre.webp' },
+  { name: 'Oasis Funeral Services', type: 'Services', url: 'https://www.oasisfuneralservices.com/', image: '/work/oasis-funeral-services.webp' },
+  { name: 'Pacifique Essence', type: 'Creative studio', url: 'https://pacifiqueessence.grittrix.com/', image: '/work/pacifique-essence.webp' },
+];
+
+export type Member = { name: string; role: string; bio: string; image: string; linkedin: string };
+
+export const team: Member[] = [
+  {
+    name: 'Nkangi Disan',
+    role: 'Founder and CEO',
+    bio: 'Founded Grittrix and leads its products, clients and direction.',
+    image: '/team/nkangi-disan.webp',
+    linkedin: 'https://www.linkedin.com/in/nkangi-disan-7ab2b62a9/',
+  },
+  {
+    name: 'Lubega Mahad',
+    role: 'Chief Technology Officer',
+    bio: 'Leads engineering: architecture, cloud infrastructure and AI development.',
+    image: '/team/lubega-mahad.webp',
+    linkedin: 'https://www.linkedin.com/in/mahad-ishaaq-lubega-021540322/',
+  },
+  {
+    name: 'Kaboggoza Daniel',
+    role: 'System Architect',
+    bio: 'Designs the technical architecture behind Grittrix products so they scale, stay secure and stay reliable.',
+    image: '/team/kaboggoza-daniel.webp',
+    linkedin: 'https://www.linkedin.com/in/kaboggoza-daniel-8503bb274/',
+  },
+  {
+    name: 'Ashumbusha Emmanuel',
+    role: 'Chief Operations Officer',
+    bio: 'Runs delivery and operations, turning plans into shipped projects.',
+    image: '/team/ashumbusha-emmanuel.webp',
+    linkedin: 'https://www.linkedin.com/in/ashumbusha-emmanuel-124059335/',
+  },
+  {
+    name: 'Mugenyi Abaasi',
+    role: 'Chief Marketing Officer',
+    bio: 'Leads brand and growth, and how Grittrix reaches clients across Uganda and beyond.',
+    image: '/team/mugenyi-abaasi.webp',
+    linkedin: 'https://www.linkedin.com/in/mugenyi-abaasi-babbb0339/',
+  },
+];
+
+export type Job = {
+  id: string;
+  title: string;
+  team: string;
+  location: string;
+  type: string;
+  summary: string;
+  youWill: string[];
+  lookingFor: string[];
+};
+
+export const jobs: Job[] = [
+  {
+    id: 'software-engineer',
+    title: 'Software Engineer (Frontend and Backend)',
+    team: 'Engineering',
+    location: 'Remote',
+    type: 'Full-time',
+    summary: 'Build and scale the web platforms behind Grittrix products and client projects.',
+    youWill: ['Ship features across the frontend and backend', 'Work on live products used every day', 'Review code and improve how we build'],
+    lookingFor: ['Experience with React, Next.js, Node.js or Python', 'Projects you can show us', 'Care for speed, accessibility and clean code'],
+  },
+  {
+    id: 'data-scientist-ml',
+    title: 'Data Scientist / ML Engineer',
+    team: 'AI',
+    location: 'Remote',
+    type: 'Full-time',
+    summary: 'Build the models and data pipelines behind our AI solutions.',
+    youWill: ['Turn messy business data into useful models', 'Put models into production, not just notebooks', 'Measure what works and explain it plainly'],
+    lookingFor: ['Strong analytical skills', 'Experience with ML frameworks', 'Python and SQL'],
+  },
+  {
+    id: 'ui-ux-designer',
+    title: 'UI/UX Designer',
+    team: 'Design',
+    location: 'Remote',
+    type: 'Full-time',
+    summary: 'Design clear, accessible interfaces for our products and client projects.',
+    youWill: ['Run research and turn it into flows and prototypes', 'Design for everyday phones and slow networks', 'Work closely with engineers through launch'],
+    lookingFor: ['A portfolio that shows your process', 'Figma or similar', 'An eye for accessibility'],
+  },
+  {
+    id: 'business-development-sales',
+    title: 'Business Development and Sales',
+    team: 'Growth',
+    location: 'Remote',
+    type: 'Full-time',
+    summary: 'Find new clients and partners and grow Grittrix across the region.',
+    youWill: ['Meet businesses and understand what they need', 'Turn conversations into clear proposals', 'Build long-term client relationships'],
+    lookingFor: ['Excellent communication', 'Interest in technology', 'A track record of closing deals'],
+  },
+  {
+    id: 'industry-advisor',
+    title: 'Industry Advisor (Health, Agriculture, Education)',
+    team: 'Advisory',
+    location: 'Remote',
+    type: 'Contract',
+    summary: 'Guide our product and client work with deep knowledge of your sector.',
+    youWill: ['Review product ideas against how your sector really works', 'Open doors to partners and pilots', 'Advise on regulation and adoption'],
+    lookingFor: ['Senior experience in health, agriculture or education', 'A network in the sector', 'Interest in technology'],
+  },
+];
+
+export const homeFaqs: Faq[] = [
+  {
+    q: 'What does Grittrix build?',
+    a: 'Websites, mobile apps, custom business software and AI automation. We also run our own products: StockDesk, Grittrix Travel, Grittrix Movies and Nestly.',
+  },
+  {
+    q: 'Where is Grittrix based?',
+    a: 'Kampala, Uganda. We work with clients across Uganda and abroad, on-site in Kampala or remotely.',
+  },
+  {
+    q: 'How much does a website cost?',
+    a: 'Website packages start at UGX 570,000 (USD 150). Custom software, apps and AI projects are quoted after a free consultation. See the pricing page for details.',
+  },
+  {
+    q: 'How do we start a project?',
+    a: 'Use the project estimator or send us a message on WhatsApp. We agree the scope, price and timeline in writing before any work begins.',
+  },
+  {
+    q: 'Do you offer support after launch?',
+    a: 'Yes. Every project includes a support period, and we offer ongoing maintenance after that.',
+  },
+];

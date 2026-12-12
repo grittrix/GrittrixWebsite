@@ -1,41 +1,37 @@
+import { ProductGrid } from '@/components/sections';
+import { CtaBand, JsonLd, PageHero } from '@/components/ui';
+import { products } from '@/lib/products';
+import { breadcrumbSchema, graph, productSchema } from '@/lib/schema';
+import { pageMeta } from '@/lib/seo';
 
-import * as React from 'react';
-import type { Metadata } from 'next';
-import { PageHeader } from '@/components/PageHeader';
-import { ProductCard } from '@/components/sections/ProductCard';
-import { productsList } from '@/lib/productsData';
+export const metadata = pageMeta({
+  title: 'Our Products: StockDesk, Travel, Movies, Nestly | Grittrix',
+  description:
+    'Software products built and run by Grittrix in Kampala, Uganda: StockDesk inventory and POS, Grittrix Travel, Grittrix Abroad, Grittrix Movies and the Nestly student marketplace.',
+  path: '/products',
+});
 
-export const metadata: Metadata = {
-  title: 'Our AI Products Suite | Grittrix AI Solutions',
-  description: 'Discover Grittrix\'s industry-leading AI-powered products for Healthcare, Retail, Agriculture, and Education, built on our CORE AI engine. Each product offers comprehensive features to drive transformation.',
-};
+const crumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'Products', path: '/products' },
+];
 
 export default function ProductsPage() {
-  const breadcrumbs = [{ name: 'Products' }];
-
   return (
     <>
-      <PageHeader
-        title="Explore Our Tech Suite"
-        description="Discover Grittrix's industry-leading AI-powered products, meticulously engineered to address complex challenges and drive transformative results across key sectors. Each product provides a rich set of features detailed below."
-        breadcrumbs={breadcrumbs}
+      <JsonLd data={graph(breadcrumbSchema(crumbs), ...products.map(productSchema))} />
+      <PageHero
+        crumbs={crumbs}
+        eyebrow="Products"
+        title="Products we build and run ourselves."
+        lead="Running our own products means we see first-hand what works for real users in Uganda, and we bring that into every client project."
       />
-
-      <section className="py-16 md:py-24">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold font-headline text-primary mb-4">Innovate with Grittrix</h2>
-            <p className="text-lg text-foreground/80 max-w-3xl mx-auto">
-              Each Grittrix product is built on our powerful CORE™ AI engine, tailored to deliver specialized capabilities and unlock unparalleled value in your sector. We provide solutions that are not just intelligent, but also accessible and impactful. Find more details for each product below.
-            </p>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {productsList.map((product) => (
-              <ProductCard key={product.id} product={product} />
-            ))}
-          </div>
+      <section className="bg-ink pb-24">
+        <div className="container">
+          <ProductGrid priorityFirst />
         </div>
       </section>
+      <CtaBand title="Want a product like these?" lead="We build products for clients the same way we build our own." />
     </>
   );
 }

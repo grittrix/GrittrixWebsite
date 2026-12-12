@@ -1,36 +1,33 @@
-
-import * as React from 'react';
-import type { Metadata } from 'next';
 import Link from 'next/link';
-import { Button } from '@/components/ui/button';
-import { PageHeader } from '@/components/PageHeader';
-import { AlertTriangle } from 'lucide-react';
+import type { Metadata } from 'next';
+import { nav } from '@/lib/site';
 
 export const metadata: Metadata = {
-  title: '404 - Page Not Found | Grittrix AI Solutions',
-  description: 'The page you are looking for does not exist or has been moved.',
+  title: { absolute: 'Page not found | Grittrix' },
+  robots: { index: false, follow: true },
 };
 
 export default function NotFound() {
-  const breadcrumbs = [{ name: '404 - Page Not Found' }];
   return (
-    <>
-      <PageHeader
-        title="404 - Page Not Found"
-        description="Oops! The page you're looking for doesn't exist or has been moved."
-        breadcrumbs={breadcrumbs}
-      />
-      <section className="py-16 md:py-24 text-center">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <AlertTriangle className="h-24 w-24 text-destructive mx-auto mb-8" />
-          <p className="text-xl text-foreground/80 mb-8">
-            We can't seem to find the page you're looking for.
-          </p>
-          <Button asChild size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground">
-            <Link href="/"><span>Go back to Homepage</span></Link>
-          </Button>
+    <section className="relative flex min-h-[80vh] items-center overflow-hidden bg-ink pb-20 pt-32">
+      <div className="grid-bg pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_at_center,black_20%,transparent_70%)]" aria-hidden="true" />
+      <div className="container relative">
+        <p className="font-mono text-sm text-orange">
+          <span className="text-muted-ink">$</span> GET this-page <span className="text-cream/50">→</span> 404
+        </p>
+        <h1 className="mt-6 text-display">This page does not exist.</h1>
+        <p className="lead mt-6 max-w-xl">It may have moved when we rebuilt the site. Try one of these instead.</p>
+        <div className="mt-10 flex flex-wrap gap-3">
+          <Link href="/" className="btn-primary">
+            Go home
+          </Link>
+          {nav.map((n) => (
+            <Link key={n.href} href={n.href} className="btn-ghost">
+              {n.label}
+            </Link>
+          ))}
         </div>
-      </section>
-    </>
+      </div>
+    </section>
   );
 }
