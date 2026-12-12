@@ -42,7 +42,7 @@ const redirects = [
   ['/design-services', '/pricing'],
   ['/hosting', '/pricing'],
   // Old placeholder products -> products
-  ['/products/:id', '/products'],
+  ['/products/:id(CORE|Health|Retail|Agro|Learn)', '/products'],
   // Old service slugs -> new service pages
   ['/services/custom-applications', '/services/custom-software-development'],
   ['/services/integrations', '/services/custom-software-development'],
@@ -56,7 +56,7 @@ const redirects = [
   ['/admin', '/'],
   ['/admin/:path*', '/'],
   ['/login', '/'],
-].map(([source, destination]) => ({ source, destination, permanent: true }));
+].map(([source, destination]) => ({ source, destination, statusCode: 301 })); // 301, not Next's default 308
 
 const nextConfig = {
   poweredByHeader: false,
@@ -70,7 +70,7 @@ const nextConfig = {
         source: '/:path*',
         has: [{ type: 'host', value: 'www.grittrix.com' }],
         destination: 'https://grittrix.com/:path*',
-        permanent: true,
+        statusCode: 301,
       },
       ...redirects,
     ];
