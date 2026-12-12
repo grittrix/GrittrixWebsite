@@ -26,7 +26,8 @@ export default function EstimatePage() {
       <section className="section on-cream">
         <div className="container grid gap-12 lg:grid-cols-[1.6fr_1fr]">
           <div className="rounded-2xl border border-ink/10 bg-white/60 p-6 sm:p-10">
-            <Suspense>
+            {/* Reserve the form's height so nothing shifts when it renders. */}
+            <Suspense fallback={<div className="min-h-[630px] sm:min-h-[443px]" aria-hidden="true" />}>
               <Estimator />
             </Suspense>
           </div>

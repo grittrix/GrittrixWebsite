@@ -33,6 +33,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={`${sora.variable} ${mono.variable}`}>
       <body className="flex min-h-screen flex-col">
+        {/* Without JavaScript, show scroll-reveal content instead of leaving it hidden. */}
+        <noscript>
+          <style>{`[style*="opacity:0"],[style*="opacity: 0"]{opacity:1!important;transform:none!important}`}</style>
+        </noscript>
         <JsonLd data={graph(organizationSchema(), websiteSchema())} />
         <Header />
         <main id="main" className="flex-1">
