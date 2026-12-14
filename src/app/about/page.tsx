@@ -39,6 +39,14 @@ export default function AboutPage() {
             <h2 className="mt-4 text-h2">Software that works on the phones, networks and payment methods people here actually use.</h2>
           </Reveal>
           <Reveal delay={0.1} className="space-y-5 text-lg leading-relaxed text-muted-cream">
+            <p className="text-xl font-medium leading-relaxed text-ink">
+              We’re a team of skilled engineers and creatives with a deep passion for building software that makes an impact. With a portfolio
+              spanning diverse projects for both startups and established enterprises, we bring a wealth of experience, innovation, and
+              adaptability to every solution we deliver.
+            </p>
+            <p>
+              We believe in crafting seamless, effective digital experiences that are perfectly aligned with our clients’ visions and goals.
+            </p>
             <p>
               We build for the conditions our users actually live with: everyday phones, mobile data, Mobile Money and WhatsApp. If it does not work
               there, it does not ship.

@@ -27,9 +27,6 @@ export default function HomePage() {
           <div>
             <p className="eyebrow">We are Grittrix</p>
             <HeroHeadline className="mt-5" />
-            <p className="lead mt-6 max-w-xl">
-              From Kampala, we build for clients like PhinCart in Uganda and InStitchu in Australia, and run our own products, from StockDesk shop tills to Grittrix Travel bookings.
-            </p>
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
               <Magnetic className="block sm:inline-block">
                 <Link href="/estimate" className="btn-primary w-full sm:w-auto">
