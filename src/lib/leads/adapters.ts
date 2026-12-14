@@ -59,12 +59,34 @@ async function verifyTurnstile(token: string, ip: string) {
 }
 
 // --- Supabase -----------------------------------------------------------------
+// The row stored for a lead. Contact fields and attribution get their own
+// columns; everything form-specific (budget, timeline, role...) goes in details.
+export function leadRow(lead: Lead, ipHash: string) {
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  const { website, turnstileToken, type, name, email, phone, company, message, sourcePage, landingPage, referrer, utm, ...details } = lead;
+  const serviceInterest =
+    lead.type === 'estimate' ? lead.services : lead.type !== 'job' && lead.service ? [lead.service] : [];
+  return {
+    type,
+    name,
+    email,
+    phone: phone || null,
+    company: company || null,
+    message: message || null,
+    details,
+    source_page: sourcePage || null,
+    landing_page: landingPage || null,
+    referrer: referrer || null,
+    utm,
+    service_interest: serviceInterest,
+    ip_hash: ipHash,
+  };
+}
+
 async function store(lead: Lead, meta: { ip: string }) {
   const url = env('SUPABASE_URL');
   const key = env('SUPABASE_SERVICE_ROLE_KEY');
   if (!url || !key) throw new Error('Supabase is not configured');
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  const { website, turnstileToken, type, name, email, phone, company, message, ...details } = lead;
   const res = await fetch(`${url}/rest/v1/leads`, {
     method: 'POST',
     headers: {
@@ -73,16 +95,7 @@ async function store(lead: Lead, meta: { ip: string }) {
       'Content-Type': 'application/json',
       Prefer: 'return=minimal',
     },
-    body: JSON.stringify({
-      type,
-      name,
-      email,
-      phone: phone || null,
-      company: company || null,
-      message: message || null,
-      details,
-      ip_hash: hashIp(meta.ip),
-    }),
+    body: JSON.stringify(leadRow(lead, hashIp(meta.ip))),
     cache: 'no-store',
   });
   if (!res.ok) throw new Error(`Supabase insert failed: ${res.status} ${await res.text()}`);

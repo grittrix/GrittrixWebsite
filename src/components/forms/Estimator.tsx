@@ -35,7 +35,7 @@ export function Estimator() {
   const [website, setWebsite] = React.useState('');
   const [token, setToken] = React.useState('');
   const [resetKey, setResetKey] = React.useState(0);
-  const { status, errors, setErrors, message, submit } = useLeadSubmit();
+  const { status, errors, setErrors, message, submit, onStart } = useLeadSubmit('estimate');
   const onToken = React.useCallback((t: string) => setToken(t), []);
   const headingRef = React.useRef<HTMLHeadingElement>(null);
   const firstRender = React.useRef(true);
@@ -80,6 +80,8 @@ export function Estimator() {
   return (
     <form
       noValidate
+      onFocus={onStart}
+      onChange={onStart}
       className="relative"
       onSubmit={async (e) => {
         e.preventDefault();

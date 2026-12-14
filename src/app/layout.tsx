@@ -1,3 +1,4 @@
+import { Analytics } from '@/components/Analytics';
 import type { Metadata, Viewport } from 'next';
 import Script from 'next/script';
 import { Sora, JetBrains_Mono } from 'next/font/google';
@@ -43,6 +44,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           {children}
         </main>
         <Footer />
+        <Analytics />
         {site.gaId && (
           <>
             <Script src={`https://www.googletagmanager.com/gtag/js?id=${site.gaId}`} strategy="afterInteractive" />

@@ -83,8 +83,12 @@ export function Footer() {
       </div>
       <div className="border-t border-cream/10">
         <div className="container flex flex-col gap-2 py-6 text-xs text-muted-ink sm:flex-row sm:justify-between">
-          <p>© 2026 {site.legalName}.</p>
-          <p>{site.registration}</p>
+          <p>
+            © {new Date().getFullYear()} {site.legalName}, registered in Uganda (URSB).
+          </p>
+          <Link href="/privacy" className="hover:text-orange">
+            Privacy policy
+          </Link>
         </div>
       </div>
     </footer>

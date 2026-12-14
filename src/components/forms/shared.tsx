@@ -4,18 +4,30 @@ import * as React from 'react';
 import Link from 'next/link';
 import { fieldErrors, leadSchema } from '@/lib/leads/schema';
 import { whatsappLink } from '@/lib/site';
+import { attribution, track } from '@/lib/analytics';
 import { WhatsAppIcon } from '@/components/ui';
 import { cn } from '@/lib/utils';
 
 type Status = 'idle' | 'loading' | 'success' | 'error';
 
 // Validates in the browser with the same schema as the server, then posts.
-export function useLeadSubmit() {
+// Every submission carries where it came from (page, landing page, referrer,
+// UTM tags), and the form reports form_start and form_submit to GA4.
+export function useLeadSubmit(formType: string) {
   const [status, setStatus] = React.useState<Status>('idle');
   const [errors, setErrors] = React.useState<Record<string, string>>({});
   const [message, setMessage] = React.useState('');
+  const started = React.useRef(false);
 
-  const submit = React.useCallback(async (data: unknown) => {
+  // Put on the <form> as onFocus and onChange: fires once, on first interaction.
+  const onStart = React.useCallback(() => {
+    if (started.current) return;
+    started.current = true;
+    track('form_start', { form_type: formType });
+  }, [formType]);
+
+  const submit = React.useCallback(async (input: Record<string, unknown>) => {
+    const data = { ...input, ...attribution() };
     const check = leadSchema.safeParse(data);
     if (!check.success) {
       const errs = fieldErrors(check.error);
@@ -35,6 +47,11 @@ export function useLeadSubmit() {
       const body = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string; fields?: Record<string, string> };
       if (res.ok && body.ok) {
         setStatus('success');
+        const lead = check.data;
+        track('form_submit', { form_type: lead.type });
+        if (lead.type === 'estimate') {
+          track('estimator_complete', { services: lead.services.join(','), budget: lead.budget, timeline: lead.timeline });
+        }
         return true;
       }
       if (body.fields) {
@@ -51,7 +68,7 @@ export function useLeadSubmit() {
     }
   }, []);
 
-  return { status, errors, setErrors, message, submit };
+  return { status, errors, setErrors, message, submit, onStart };
 }
 
 export function focusFirstError(errs: Record<string, string>) {

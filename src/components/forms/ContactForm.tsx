@@ -23,7 +23,7 @@ export function ContactForm() {
   const [website, setWebsite] = React.useState('');
   const [token, setToken] = React.useState('');
   const [resetKey, setResetKey] = React.useState(0);
-  const { status, errors, message, submit } = useLeadSubmit();
+  const { status, errors, message, submit, onStart } = useLeadSubmit(type);
   const onToken = React.useCallback((t: string) => setToken(t), []);
 
   const set = (k: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
@@ -40,6 +40,8 @@ export function ContactForm() {
   return (
     <form
       noValidate
+      onFocus={onStart}
+      onChange={onStart}
       className="relative space-y-6"
       onSubmit={async (e) => {
         e.preventDefault();

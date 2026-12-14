@@ -37,6 +37,13 @@ export function leadRows(lead: Lead): [string, string][] {
     if (lead.portfolioUrl) rows.push(['CV / portfolio', lead.portfolioUrl]);
   }
   if (lead.message) rows.push(['Message', lead.message]);
+  // Where the lead came from.
+  if (lead.sourcePage) rows.push(['Sent from', `${site.url}${lead.sourcePage}`]);
+  if (lead.landingPage && lead.landingPage !== lead.sourcePage) rows.push(['First page', `${site.url}${lead.landingPage}`]);
+  if (lead.referrer) rows.push(['Referrer', lead.referrer]);
+  const utm = Object.entries(lead.utm ?? {}).map(([k, v]) => `${k}=${v}`).join(', ');
+  if (utm) rows.push(['Campaign', utm]);
+  rows.push(['Received', new Date().toLocaleString('en-GB', { timeZone: 'Africa/Kampala', dateStyle: 'medium', timeStyle: 'short' }) + ' (Kampala)']);
   return rows;
 }
 

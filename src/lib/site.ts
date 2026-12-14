@@ -33,20 +33,25 @@ export const site = {
     { label: 'TikTok', href: 'https://www.tiktok.com/@grittrix' },
   ],
   gaId: process.env.NEXT_PUBLIC_GA_ID || 'G-TE9LW27EST',
-  // The token from Search Console (HTML tag method), not the GA4 ID.
-  searchConsoleToken: process.env.NEXT_PUBLIC_GSC_VERIFICATION || '',
+  // The token from Search Console (HTML tag method), not the GA4 ID. A value
+  // that looks like a GA4 ID (G-XXXX) was the old site's bug, so it is ignored.
+  searchConsoleToken: gscToken(process.env.NEXT_PUBLIC_GSC_VERIFICATION),
 } as const;
+
+export function gscToken(value?: string) {
+  const v = value?.trim() ?? '';
+  return /^G-[A-Z0-9]+$/i.test(v) ? '' : v;
+}
 
 export function whatsappLink(text?: string) {
   return text ? `${site.whatsapp}?text=${encodeURIComponent(text)}` : site.whatsapp;
 }
 
 export const nav = [
-  { href: '/services', label: 'Services' },
   { href: '/products', label: 'Products' },
+  { href: '/services', label: 'Services' },
   { href: '/work', label: 'Work' },
   { href: '/pricing', label: 'Pricing' },
   { href: '/about', label: 'About' },
-  { href: '/careers', label: 'Careers' },
   { href: '/contact', label: 'Contact' },
 ] as const;

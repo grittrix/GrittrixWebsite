@@ -1,5 +1,5 @@
 {
-  "name": "nextn",
+  "name": "grittrix-website",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "next lint",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "check:links": "node scripts/check-links.mjs"
   },
   "dependencies": {
     "clsx": "^2.1.1",

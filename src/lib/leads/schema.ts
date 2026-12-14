@@ -43,10 +43,20 @@ const contactFields = {
   company: optional(150),
 };
 
-// Fields every submission carries for spam protection.
+import { UTM_KEYS } from './utm';
+
+export { UTM_KEYS };
+
+// Fields every submission carries: spam protection, plus where the lead came
+// from (page it was sent on, first page of the visit, referrer and UTM tags),
+// so cost per lead can be worked out per channel.
 const guardFields = {
   website: z.string().optional().default(''), // honeypot: real people leave it empty
   turnstileToken: z.string().optional().default(''),
+  sourcePage: optional(300),
+  landingPage: optional(300),
+  referrer: optional(500),
+  utm: z.record(z.enum(UTM_KEYS), z.string().trim().max(150)).optional().default({}),
 };
 
 export const contactSchema = z.object({
