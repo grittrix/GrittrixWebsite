@@ -12,7 +12,7 @@ import { site } from '@/lib/site';
 export const metadata = pageMeta({
   title: 'About Grittrix Technologies: Software Company in Kampala, Uganda',
   description:
-    'Grittrix Technologies is a software company in Kampala, Uganda, founded by Nkangi Disan. We build websites, apps, business systems and AI products, and run our own.',
+    'Grittrix Technologies is a software company in Kampala, Uganda, founded in 2025. We build websites, apps, business systems and AI products, and run our own.',
   path: '/about',
 });
 
@@ -29,7 +29,7 @@ export default function AboutPage() {
         crumbs={crumbs}
         eyebrow="About Grittrix"
         title="A software company in Kampala that builds and runs real products."
-        lead={`${site.legalName} was founded by ${site.founder.name}. We build software for businesses and organisations in Uganda and around the world, and we operate ${liveProducts.length} live products of our own.`}
+        lead={`${site.legalName} was founded in ${site.founded}. We build software for businesses and organisations in Uganda and around the world, and we operate ${liveProducts.length} live products of our own.`}
       />
 
       <section className="section on-cream">

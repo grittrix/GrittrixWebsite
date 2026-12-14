@@ -9,6 +9,8 @@ export type Product = {
   points: string[];
   url: string | null;
   image: string;
+  /** 390x844 phone capture of the live site, for the home hero. */
+  mobileImage?: string;
   imageAlt: string;
   applicationCategory: string;
 };
@@ -22,6 +24,7 @@ export const products: Product[] = [
     points: ['Works offline', 'Takes Mobile Money', 'Sends receipts on WhatsApp'],
     url: 'https://www.stockdeskinventory.com/',
     image: '/products/stockdesk.webp',
+    mobileImage: '/products/mobile/stockdesk.webp',
     imageAlt: 'StockDesk home page: the till, stock book and profit report for your shop',
     applicationCategory: 'BusinessApplication',
   },
@@ -33,6 +36,7 @@ export const products: Product[] = [
     points: ['Flights and hotels', 'Visa assistance', 'Transfers, insurance and tours'],
     url: 'https://travel.grittrix.com/',
     image: '/products/travel.webp',
+    mobileImage: '/products/mobile/travel.webp',
     imageAlt: 'Grittrix Travel home page: Travel the world. We will handle the details.',
     applicationCategory: 'TravelApplication',
   },
@@ -55,6 +59,7 @@ export const products: Product[] = [
     points: ['Movies and TV shows', 'No subscription', 'No sign-up'],
     url: 'https://movies.grittrix.com/',
     image: '/products/movies.webp',
+    mobileImage: '/products/mobile/movies.webp',
     imageAlt: 'Grittrix Movies home page with featured titles',
     applicationCategory: 'EntertainmentApplication',
   },
@@ -66,6 +71,7 @@ export const products: Product[] = [
     points: ['Verified students', 'In-chat offers', 'Safe meetups'],
     url: 'https://nestly.grittrix.com/home',
     image: '/products/nestly.webp',
+    mobileImage: '/products/mobile/nestly.webp',
     imageAlt: 'Nestly home page: buy, sell and get help from students near you',
     applicationCategory: 'ShoppingApplication',
   },

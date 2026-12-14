@@ -36,7 +36,15 @@ export function Reveal({
 }
 
 // Pulls toward the pointer a little. Wrap primary buttons in it.
-export function Magnetic({ children, strength = 0.25 }: { children: React.ReactNode; strength?: number }) {
+export function Magnetic({
+  children,
+  strength = 0.25,
+  className,
+}: {
+  children: React.ReactNode;
+  strength?: number;
+  className?: string;
+}) {
   const reduce = useReducedMotion();
   const ref = React.useRef<HTMLSpanElement>(null);
   const x = useSpring(useMotionValue(0), { stiffness: 220, damping: 18 });
@@ -47,7 +55,7 @@ export function Magnetic({ children, strength = 0.25 }: { children: React.ReactN
   return (
     <motion.span
       ref={ref}
-      className="inline-block"
+      className={className ?? 'inline-block'}
       style={{ x, y }}
       onPointerMove={(e) => {
         if (e.pointerType !== 'mouse' || !ref.current) return;

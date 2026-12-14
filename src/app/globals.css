@@ -106,3 +106,13 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Home hero: progress bar under the active product tab. */
+@keyframes hero-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}

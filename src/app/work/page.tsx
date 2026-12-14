@@ -9,7 +9,7 @@ import { site } from '@/lib/site';
 export const metadata = pageMeta({
   title: 'Client Work: Websites for Clients in Uganda and Worldwide | Grittrix',
   description:
-    'Live websites Grittrix has built from Kampala for clients in Uganda, Australia and Thailand, including Sikyomu Doctors Hospital, InStitchu, Songserm, PhinCart and Orchards of Hope.',
+    'Live websites Grittrix has built from Kampala for clients in Uganda, Australia and Thailand, including PhinCart, InStitchu, Songserm, Sikyomu Doctors Hospital and Orchards of Hope.',
   path: '/work',
 });
 
@@ -36,7 +36,7 @@ export default function WorkPage() {
         crumbs={crumbs}
         eyebrow="Client work"
         title="Built in Kampala. Live around the world."
-        lead="A hospital, a custom tailor, a ferry operator, an online shop, a foundation, a church and more, in Uganda, Australia and Thailand. Every project here is live today. Click through and use them."
+        lead="An online shop, a custom tailor, a ferry operator, a hospital, a foundation, a church and more, in Uganda, Australia and Thailand. Every project here is live today. Click through and use them."
       />
       <section className="section bg-ink">
         <div className="container">

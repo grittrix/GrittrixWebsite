@@ -15,6 +15,7 @@ export const site = {
   whatsapp: 'https://wa.me/256756693840',
   city: 'Kampala',
   country: 'Uganda',
+  founded: 2025,
   registration: 'Grittrix Technologies, registered in Uganda (URSB).',
   // Confirmed by the owner before it is shown.
   responseTime: null as string | null,

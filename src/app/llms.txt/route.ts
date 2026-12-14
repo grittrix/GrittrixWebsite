@@ -17,6 +17,7 @@ export function GET() {
 - Phone: ${site.phones.map((p) => p.label).join(', ')} (WhatsApp: ${site.phone})
 - Location: ${site.city}, ${site.country} (serves clients worldwide)
 - Founder and CEO: ${site.founder.name}
+- Founded: ${site.founded}
 - Registration: ${site.registration}
 
 ## Services

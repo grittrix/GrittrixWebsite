@@ -14,13 +14,13 @@ export type Work = {
 // Client websites built by Grittrix. Summaries come from each live site.
 export const work: Work[] = [
   {
-    slug: 'sikyomu',
-    name: 'Sikyomu Doctors Hospital',
-    sector: 'Healthcare',
-    location: 'Bulaga, Kampala',
-    summary: 'Outpatient, maternity, paediatric, dental and specialist care on Mityana Road. Patients can book appointments online.',
-    url: 'https://www.sikyomudoctorshospital.com/',
-    image: '/work/sikyomu.webp',
+    slug: 'phincart',
+    name: 'PhinCart',
+    sector: 'E-commerce',
+    location: 'Kampala',
+    summary: 'Fashion, perfumes, bags and watches, with delivery in Kampala and payment by Mobile Money, card or cash on delivery.',
+    url: 'https://phincart.com/',
+    image: '/work/phincart.webp',
   },
   {
     slug: 'institchu',
@@ -41,13 +41,13 @@ export const work: Work[] = [
     image: '/work/songserm.webp',
   },
   {
-    slug: 'phincart',
-    name: 'PhinCart',
-    sector: 'E-commerce',
-    location: 'Kampala',
-    summary: 'Fashion, perfumes, bags and watches, with delivery in Kampala and payment by Mobile Money, card or cash on delivery.',
-    url: 'https://phincart.com/',
-    image: '/work/phincart.webp',
+    slug: 'sikyomu',
+    name: 'Sikyomu Doctors Hospital',
+    sector: 'Healthcare',
+    location: 'Bulaga, Kampala',
+    summary: 'Outpatient, maternity, paediatric, dental and specialist care on Mityana Road. Patients can book appointments online.',
+    url: 'https://www.sikyomudoctorshospital.com/',
+    image: '/work/sikyomu.webp',
   },
   {
     slug: 'orchards-of-hope',

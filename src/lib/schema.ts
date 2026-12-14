@@ -17,6 +17,7 @@ export function organizationSchema() {
     telephone: site.phones.map((p) => p.e164),
     foundingLocation: `${site.city}, ${site.country}`,
     address: { '@type': 'PostalAddress', addressLocality: site.city, addressCountry: 'UG' },
+    foundingDate: String(site.founded),
     founder: { '@type': 'Person', name: site.founder.name, jobTitle: site.founder.role, url: site.founder.linkedin },
     contactPoint: site.phones.map((p) => ({
       '@type': 'ContactPoint',
