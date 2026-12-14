@@ -89,7 +89,7 @@ export const services: Service[] = [
     faqs: [
       {
         q: 'How much does a website cost?',
-        a: 'Packages start at UGX 570,000 (USD 150) for a 1 to 3 page site. See the pricing page for all four packages.',
+        a: 'Packages start at UGX 570,000 (USD 150) for a 1 to 3 page site. See the pricing page for every package.',
       },
       {
         q: 'Can I update the website myself?',

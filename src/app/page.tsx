@@ -70,7 +70,7 @@ export default function HomePage() {
           <SectionHeading
             eyebrow="Services"
             title="What we build for you"
-            lead="Five things, done properly, for businesses and organisations in Kampala, across Uganda and beyond."
+            lead="Everything a business needs to go digital, done properly, for clients in Uganda and beyond."
           />
           <div className="mt-12">
             <ServicesGrid />

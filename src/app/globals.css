@@ -37,18 +37,12 @@
     @apply bg-cream text-ink;
   }
   /* Section label: a short orange rule, then quiet mono text. */
+  /* Section label: small, uppercase and letter-spaced, in the brand orange. */
   .eyebrow {
-    @apply inline-flex items-center gap-3 font-mono text-[13px] tracking-wide text-cream/60;
-  }
-  .eyebrow::before {
-    content: '';
-    @apply block h-px w-8 bg-orange;
+    @apply block text-xs font-semibold uppercase tracking-[0.18em] text-orange;
   }
   .on-cream .eyebrow {
-    @apply text-ink/60;
-  }
-  .on-cream .eyebrow::before {
-    @apply bg-orange-deep;
+    @apply text-orange-deep;
   }
   .lead {
     @apply text-lg leading-relaxed text-muted-ink md:text-xl;

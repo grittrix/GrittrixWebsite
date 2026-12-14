@@ -3,7 +3,6 @@ import { Logo } from '@/components/Logo';
 import { SocialIcons } from '@/components/SocialIcons';
 import { site, whatsappLink } from '@/lib/site';
 import { services } from '@/lib/services';
-import { liveProducts } from '@/lib/products';
 
 export function Footer() {
   return (
@@ -16,7 +15,7 @@ export function Footer() {
           </p>
           <p className="mt-6 inline-flex items-center gap-2 font-mono text-xs text-live">
             <span className="h-2 w-2 animate-pulse-dot rounded-full bg-live" aria-hidden="true" />
-            {liveProducts.length} products live
+            Our products are live, with more on the way
           </p>
         </div>
 

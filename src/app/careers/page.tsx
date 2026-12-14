@@ -26,7 +26,7 @@ export default function CareersPage() {
         crumbs={crumbs}
         eyebrow="Careers"
         title="Build software people in Uganda use."
-        lead={`${jobs.length} open roles. Work on client projects and on Grittrix's own live products.`}
+        lead="We are hiring. Work on client projects and on Grittrix's own live products."
       >
         <a href="#roles" className="btn-primary mt-10">
           See open roles ↓

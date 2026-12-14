@@ -29,7 +29,7 @@ export default function AboutPage() {
         crumbs={crumbs}
         eyebrow="About Grittrix"
         title="A software company in Kampala that builds and runs real products."
-        lead={`${site.legalName} was founded in ${site.founded}. We build software for businesses and organisations in Uganda and around the world, and we operate ${liveProducts.length} live products of our own.`}
+        lead={`${site.legalName} was founded in ${site.founded}. We build software for businesses and organisations in Uganda and around the world, and we build and run products of our own, with more on the way.`}
       />
 
       <section className="section on-cream">
@@ -53,7 +53,7 @@ export default function AboutPage() {
 
       <section className="section bg-ink">
         <div className="container">
-          <SectionHeading eyebrow="What we build" title="Five services, and our own products." />
+          <SectionHeading eyebrow="What we build" title="Services for clients, and products of our own." />
           <div className="mt-12 grid gap-10 lg:grid-cols-2">
             <ul className="divide-y divide-cream/10 border-y border-cream/10">
               {services.map((s) => (

@@ -98,7 +98,7 @@ export default function PricingPage() {
       <section className="section on-cream">
         <div className="container grid gap-16 lg:grid-cols-2">
           <div>
-            <SectionHeading eyebrow="What affects the price" title="Five things move the number." />
+            <SectionHeading eyebrow="What affects the price" title="What moves the number." />
             <ol className="mt-10 space-y-6">
               {factors.map((f, i) => (
                 <Reveal as="li" key={f.t} delay={i * 0.05} className="flex gap-5">
