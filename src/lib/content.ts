@@ -198,12 +198,24 @@ export const jobs: Job[] = [
 
 export const homeFaqs: Faq[] = [
   {
+    q: 'What is Grittrix?',
+    a: 'Grittrix (legal name Grittrix Technologies) is a software company in Kampala, Uganda, founded in 2025. It builds websites, mobile apps, custom business software and AI solutions for clients in Uganda and worldwide, and runs its own products.',
+  },
+  {
     q: 'What does Grittrix build?',
     a: 'Websites, mobile apps, custom business software and AI automation. We also run our own products: StockDesk, Grittrix Travel, Grittrix Movies and Nestly.',
   },
   {
     q: 'Where is Grittrix based?',
     a: 'Kampala, Uganda. We work with clients across Uganda and abroad, on-site in Kampala or remotely.',
+  },
+  {
+    q: 'Does Grittrix work with clients outside Uganda?',
+    a: 'Yes. We have built websites for InStitchu, a custom tailor in Australia, and Songserm, a ferry operator in Thailand, as well as clients in Uganda such as PhinCart.',
+  },
+  {
+    q: 'When was Grittrix founded, and is it registered?',
+    a: 'Grittrix was founded in Kampala in 2025. It is registered in Uganda with URSB as Grittrix Technologies.',
   },
   {
     q: 'How much does a website cost?',

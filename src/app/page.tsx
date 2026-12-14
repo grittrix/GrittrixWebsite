@@ -126,7 +126,21 @@ export default function HomePage() {
       {/* FAQ */}
       <section className="section on-cream">
         <div className="container grid gap-12 lg:grid-cols-[1fr_1.6fr]">
-          <SectionHeading eyebrow="FAQ" title="Questions we get asked" />
+          <div>
+            <SectionHeading eyebrow="FAQ" title="Questions we get asked" />
+            <ul className="mt-8 space-y-3">
+              <li>
+                <Link href="/guides/best-software-company-uganda" className="link">
+                  How to choose a software company in Uganda →
+                </Link>
+              </li>
+              <li>
+                <Link href="/guides/website-cost-uganda" className="link">
+                  How much a website costs in Uganda →
+                </Link>
+              </li>
+            </ul>
+          </div>
           <FaqList faqs={homeFaqs} />
         </div>
       </section>

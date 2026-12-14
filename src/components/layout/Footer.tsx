@@ -42,6 +42,7 @@ export function Footer() {
               ['/estimate', 'Project estimator'],
               ['/about', 'About'],
               ['/careers', 'Careers'],
+              ['/guides', 'Guides'],
               ['/faq', 'FAQ'],
               ['/privacy', 'Privacy policy'],
             ].map(([href, label]) => (
