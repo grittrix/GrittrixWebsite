@@ -16,6 +16,27 @@ export const site = {
   city: 'Kampala',
   country: 'Uganda',
   founded: 2025,
+  // One-sentence description reused in schema, the manifest and llms.txt.
+  description:
+    'Grittrix (Grittrix Technologies) is a software company in Kampala, Uganda that builds websites, mobile apps, custom business software and AI solutions for clients in Uganda and worldwide, and runs its own products.',
+  slogan: 'Digitalising Uganda, one business at a time.',
+  // Topics the company works in, for search and answer engines.
+  knowsAbout: [
+    'Software development',
+    'Website development',
+    'Web design',
+    'Mobile app development',
+    'Custom business software',
+    'Inventory and point of sale systems',
+    'E-commerce',
+    'Artificial intelligence',
+    'AI chatbots',
+    'Business automation',
+    'Mobile Money integration',
+    'WhatsApp integration',
+    'Search engine optimisation',
+    'Digital skills training',
+  ],
   registration: 'Grittrix Technologies, registered in Uganda (URSB).',
   // Confirmed by the owner before it is shown.
   responseTime: null as string | null,
