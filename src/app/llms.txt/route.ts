@@ -3,7 +3,8 @@ import { products } from '@/lib/products';
 import { services } from '@/lib/services';
 import { websitePackages, formatUGX, formatUSD, toUGX } from '@/lib/pricing';
 import { site } from '@/lib/site';
-import { work } from '@/lib/content';
+import { homeFaqs, work } from '@/lib/content';
+import { guides } from '@/lib/guides';
 
 export const dynamic = 'force-static';
 
@@ -41,6 +42,14 @@ ${websitePackages.map((p) => `- ${p.name}: ${formatUGX(toUGX(p.usd))}${p.plus ? 
 
 Custom software, mobile apps, AI solutions and digital training are quoted after a free consultation.
 
+## Guides
+
+${guides.map((g) => `- [${g.h1}](${site.url}/guides/${g.slug}): ${g.answer}`).join('\n')}
+
+## Common questions
+
+${homeFaqs.map((f) => `### ${f.q}\n${f.a}`).join('\n\n')}
+
 ## Key pages
 
 - [Services](${site.url}/services)
@@ -52,6 +61,8 @@ Custom software, mobile apps, AI solutions and digital training are quoted after
 - [Contact](${site.url}/contact)
 - [Careers](${site.url}/careers)
 - [FAQ](${site.url}/faq)
+- [Guides](${site.url}/guides)
+- [Full detail for AI assistants](${site.url}/llms-full.txt)
 `;
   return new Response(body, { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
 }

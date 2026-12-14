@@ -154,12 +154,40 @@ Every retired URL returns a 301 to its closest new page, so no old link or searc
 | Old `/services/*` slugs | The matching new service page |
 | `www.grittrix.com/*` | `grittrix.com/*` |
 
-## SEO and AI visibility
+## SEO, AEO and GEO: ranking in Google and in AI answers
 
-- Every page has its own title (`… | Grittrix`), description, H1, canonical URL and social image (`opengraph-image.tsx` in each route).
-- Structured data (JSON-LD): Organization (with `legalName`, founding year and every social profile in `sameAs`), WebSite, Service, FAQPage, SoftwareApplication per product, BreadcrumbList, ItemList and JobPosting.
-- `/sitemap.xml`, `/robots.txt` (GPTBot, ClaudeBot, PerplexityBot and Google-Extended allowed) and `/llms.txt`, a plain summary for AI assistants.
-- Search Console: set `NEXT_PUBLIC_GSC_VERIFICATION` to the token from the HTML-tag method. A GA4 ID (`G-…`) put there by mistake is ignored.
+The site does the on-page work. Ranking first for searches like "best software company in Uganda" also depends on off-site signals only the company can build, listed below in order of impact. No site can guarantee the top spot. These steps give Grittrix the strongest possible case.
+
+### Built into the site
+
+- **Every page**: its own title (`… | Grittrix`), description, one H1, canonical URL and a branded social image with the logo, centred so WhatsApp's square crop still shows it.
+- **Structured data (JSON-LD)**: Organization + ProfessionalService (PNG logo, legal name, alternate names, founding year, address, services catalogue, topics in `knowsAbout`, every social profile in `sameAs`), WebSite, Service, FAQPage, SoftwareApplication per product, Article per guide, BreadcrumbList, ItemList and JobPosting.
+- **Answer-first content** (AEO): `/guides` answers what people search and ask AI assistants: choosing a software company in Uganda, what a website costs, Mobile Money and WhatsApp. Each guide opens with a short answer, then sections, a table and FAQs. Add guides in `src/lib/guides.ts`. Use only real facts.
+- **Brand questions** on the home page and `/faq`: what Grittrix is, where it is based, when it was founded, whether it works abroad. These are the answers Google and AI assistants show for "Grittrix" searches.
+- **For AI engines** (GEO): `/llms.txt` (summary) and `/llms-full.txt` (every service, price, product, client and FAQ). `robots.txt` welcomes GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot, Google-Extended and Applebot.
+- **Link previews**: `/logo.png` (512 px, used by Google for the logo in results), `favicon.ico`, `apple-icon.png`, `manifest.webmanifest` and app icons.
+- **IndexNow**: after each deploy run `npm run indexnow`. It tells Bing (which feeds ChatGPT search and Copilot) and Yandex to recrawl every page now. The key file is in `public/`.
+- `/sitemap.xml` lists every page. When you change content, update the `lastModified` date in `src/app/sitemap.ts`.
+
+### Do this once, after launch (highest impact first)
+
+1. **Google Business Profile** (business.google.com). This is the single biggest factor for "software company in Kampala/Uganda" and the map results. Use exactly the same name, phone and website as the site. Category: "Software company". Add the office address, opening hours, logo, photos of the team and office, and services. Post an update every week or two.
+2. **Google Search Console**: verify (set `NEXT_PUBLIC_GSC_VERIFICATION`), submit `https://grittrix.com/sitemap.xml`, then use URL Inspection → "Request indexing" on the home page, `/about` and each guide.
+3. **Bing Webmaster Tools** (bing.com/webmasters): import from Search Console and submit the sitemap. Bing powers ChatGPT search and Copilot answers.
+4. **Reviews**: ask every happy client (PhinCart, InStitchu, Songserm, Sikyomu and others) for a Google review that mentions what you built. Reviews drive local ranking and are what AI assistants quote when asked who is "best".
+5. **"Website by Grittrix" links**: ask each client to add a small footer credit linking to `https://grittrix.com` on the sites you built, and link `grittrix.com` from every Grittrix product (StockDesk, Travel, Movies, Nestly). These are the strongest backlinks you can get.
+6. **Same details everywhere**: LinkedIn company page, Facebook, Instagram, X, YouTube and TikTok should all use the same name, description, phone and `https://grittrix.com` link. Consistency is how Google and AI models confirm the company is real.
+7. **Directories and listings**: Clutch, GoodFirms, DesignRush, Bing Places, Apple Business Connect, and Ugandan directories (Yellow Pages Uganda, Uganda business directories). Use the same details each time.
+8. **Wikidata**: create an item for Grittrix Technologies (instance of: business; country: Uganda; inception: 2025; official website; social IDs). AI models and Google's Knowledge Graph use it.
+9. **Press and community**: a launch story in Ugandan tech press (for example Techjaja, Techpoint Africa, Daily Monitor tech), talks at Kampala tech events, and open-source work on GitHub. Each mention with a link builds authority.
+10. **Keep publishing**: one new guide a month answering a real client question (for example the cost of a mobile app or a school management system in Uganda), using real prices and projects. Run `npm run indexnow` after each one.
+
+### Check progress monthly
+
+- Search Console → Performance: clicks and positions for "software company Uganda", "website design Uganda", "Grittrix".
+- Ask ChatGPT, Perplexity, Gemini and Copilot "best software company in Uganda" and "what is Grittrix". Note whether Grittrix appears and what they say. If anything is wrong, fix the facts on the site and in `/llms-full.txt`.
+- Test link previews: paste a page link into WhatsApp, or use the LinkedIn Post Inspector and the Facebook Sharing Debugger, which also refresh a cached preview.
+- Rich results: https://search.google.com/test/rich-results on the home page, a service page and a guide.
 
 ## Launch checklist
 
@@ -168,6 +196,7 @@ Every retired URL returns a 301 to its closest new page, so no old link or searc
 - [ ] `/api/health` returns `"ok": true` on the live site
 - [ ] Test enquiry from the contact page and the estimator: lead in Supabase, email in the inbox, auto-reply received
 - [ ] `npm run check:links -- https://grittrix.com` passes
-- [ ] Search Console verified, sitemap submitted
+- [ ] Search Console and Bing Webmaster Tools verified, sitemap submitted, `npm run indexnow` run
+- [ ] Google Business Profile created and verified
 - [ ] GA4 key events marked; uptime monitors and log alert set up
 - [ ] `responseTime` in `site.ts` set to the reply time you promise
