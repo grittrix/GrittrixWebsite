@@ -1,56 +1,149 @@
 # grittrix.com
 
 Website of Grittrix Technologies, a software company in Kampala, Uganda.
-Next.js 14 (App Router), Tailwind CSS and Framer Motion, hosted on Firebase App Hosting.
+Next.js 14 (App Router), TypeScript, Tailwind CSS and Framer Motion, hosted on Firebase App Hosting.
+Leads go to Supabase and are emailed through Resend. Forms are protected by Cloudflare Turnstile.
+
+- [Run it locally](#run-it-locally)
+- [Update content without code](#update-content-without-code)
+- [Deploy](#deploy)
+- [Forms and leads](#forms-and-leads)
+- [Analytics and cost per lead](#analytics-and-cost-per-lead)
+- [Keys: set up and rotate](#keys-set-up-and-rotate)
+- [Monitoring and uptime alerts](#monitoring-and-uptime-alerts)
+- [Monthly running cost](#monthly-running-cost)
+- [Redirects](#redirects)
+- [SEO and AI visibility](#seo-and-ai-visibility)
+- [Launch checklist](#launch-checklist)
 
 ## Run it locally
 
 ```bash
 npm install
-cp .env.example .env.local   # then fill in the keys
+cp .env.example .env.local   # fill in the keys you have
 npm run dev                  # http://localhost:3000
 npm test                     # lead pipeline tests
-npm run build                # production build
+npm run build && npm start   # production build on http://localhost:3000
+npm run check:links          # with the production build running: every link and redirect
 ```
 
-Forms work locally without Turnstile keys. They still need Supabase and Resend keys to store and email leads.
+Without keys the site runs normally. Forms validate, and outside production Turnstile is skipped, but leads are only saved and emailed once the Supabase and Resend keys are set.
 
-## Where to change content
+## Update content without code
 
-All facts live in `src/lib/`. Change them there and every page follows.
+Every fact on the site lives in one of these files in `src/lib/`. Change it there and every page, the sitemap, the structured data and `/llms.txt` follow.
 
-| File | What it holds |
-|---|---|
-| `site.ts` | Name, contact details, socials, response time, GA4 and Search Console IDs |
-| `products.ts` | The five products, in display order |
-| `services.ts` | The five services: copy, tech, FAQs, SEO titles |
-| `pricing.ts` | Website packages in USD, the UGX rate, starting prices for other services |
-| `content.ts` | Client work, team, job openings, home FAQs |
+| To change | Edit | Notes |
+|---|---|---|
+| Email, phones, WhatsApp, socials, founding year, response-time promise | `site.ts` | `responseTime` is used in the auto-reply email. Leave it `null` until you have agreed one. |
+| Products (order, text, links, screenshots, Live or launching) | `products.ts` | A product with `url: null` shows as launching soon. |
+| Services (copy, who it is for, stack, FAQs, page titles) | `services.ts` | Each service has its own page at `/services/<slug>`. |
+| Prices and the UGX rate | `pricing.ts` | Prices are in USD; UGX is worked out from `USD_TO_UGX`. `null` shows "Quoted after consultation". |
+| Client work, team, open jobs, home FAQs | `content.ts` | |
+
+**Editing on GitHub, no tools needed:** open the file on github.com, press the pencil icon, change the text between the quotes, and commit. The site redeploys by itself (see Deploy). Keep the quotes and commas exactly as they are.
+
+**Screenshots:** product and client screenshots are 1440×900 WebP files in `public/products/` and `public/work/`. Phone screenshots for the home hero are 780×1688 WebP files in `public/products/mobile/`. Use the same sizes so nothing is cropped.
+
+## Deploy
+
+The site runs on Firebase App Hosting, which builds and deploys from GitHub.
+
+- **Normal deploy:** push or merge to the live branch (set in Firebase console → App Hosting → your backend → Settings → Deployment). Each push starts a new rollout; it takes about 5 minutes.
+- **Roll back:** Firebase console → App Hosting → Rollouts → pick an earlier rollout → Roll out.
+- **First-time setup:** `firebase apphosting:backends:create`, connect the GitHub repo, choose the live branch, then set the secrets below.
+- `apphosting.yaml` holds runtime settings and the list of secrets. A deploy fails if a listed secret does not exist yet.
 
 ## Forms and leads
 
-Every form (contact, consultation, demo, estimator, job application) posts to `/api/leads`.
-The pipeline in `src/lib/leads/pipeline.ts` runs these checks in order:
+Every form (contact, consultation, demo, project estimator, job application) posts to `/api/leads`. The pipeline in `src/lib/leads/pipeline.ts` runs, in order:
 
-1. Origin check (CSRF)
-2. Rate limit: 5 per IP per 10 minutes
-3. Validation (the same schema as in the browser)
+1. Origin check (blocks cross-site posts)
+2. Rate limit: 5 per connection per 10 minutes
+3. Validation, with the same rules as the browser
 4. Honeypot field
 5. Cloudflare Turnstile
+6. Save to Supabase and email the team (if one fails, the other still captures the lead)
+7. Auto-reply to the sender
 
-It then stores the lead in Supabase and emails `hello@grittrix.com` through Resend. The sender gets a confirmation email.
+**What each lead records** (Supabase table `leads`): timestamp, type, name, email, phone, company, message, service interest, form details (budget, timeline, role…), the page it was sent from, the first page of the visit, the referring site, UTM tags, a hashed IP and a status (`new`, `contacted`, `won`, `lost`, `spam`). Update the status in the Supabase table editor as you work each lead.
 
-**One-time setup**
+**Database setup:** run both files in `supabase/migrations/` in order, in the Supabase SQL editor. Row Level Security is on with no public policies, so only the server can read or write leads.
 
-1. Supabase: run `supabase/migrations/20261213000000_leads.sql` in the SQL editor. Leads appear in the `leads` table.
-2. Resend: verify the `grittrix.com` domain by adding the DNS records Resend gives you.
-3. Cloudflare Turnstile: create a widget for `grittrix.com`.
-4. Firebase App Hosting: create the secrets listed in `apphosting.yaml` with
-   `firebase apphosting:secrets:set <name>`, and set `NEXT_PUBLIC_TURNSTILE_SITE_KEY`.
+## Analytics and cost per lead
+
+GA4 is loaded on every page (`NEXT_PUBLIC_GA_ID`). These events are sent:
+
+| Event | When | Parameters |
+|---|---|---|
+| `form_start` | First interaction with any form | `form_type` |
+| `form_submit` | A form was sent successfully | `form_type` |
+| `estimator_complete` | The project estimator was sent | `services`, `budget`, `timeline` |
+| `whatsapp_click` | Any WhatsApp link | `link_location` |
+| `product_click` | Any link out to StockDesk, Travel, Movies or Nestly | `product`, `link_location` |
+| `phone_click`, `email_click` | Phone and email links | `link_location` |
+
+In GA4 → Admin → Events, mark `form_submit`, `estimator_complete` and `whatsapp_click` as key events.
+
+**UTM tags:** tag every paid or social link, for example
+`https://grittrix.com/?utm_source=facebook&utm_medium=paid&utm_campaign=dec-launch`.
+The tags are kept for 90 days in the visitor's browser and saved with their lead, even if they enquire days later.
+
+**Cost per lead:** in Supabase run `select * from leads_by_channel;` to get leads per month per channel and campaign, then divide each channel's ad spend by its leads.
+
+## Keys: set up and rotate
+
+| Key | Where to get it | Where it goes |
+|---|---|---|
+| `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` | Supabase → Project settings → API | Secrets `supabase-url`, `supabase-service-role-key` |
+| `RESEND_API_KEY` | resend.com → API keys (verify the grittrix.com domain first) | Secret `resend-api-key` |
+| `TURNSTILE_SECRET_KEY` | Cloudflare → Turnstile → your widget | Secret `turnstile-secret-key` |
+| `NEXT_PUBLIC_TURNSTILE_SITE_KEY` | Same widget (public) | `apphosting.yaml` value |
+| `IP_HASH_SALT` | Any long random string | Secret `ip-hash-salt` |
+| `NEXT_PUBLIC_GA_ID` | GA4 → Admin → Data streams | `apphosting.yaml` value |
+| `NEXT_PUBLIC_GSC_VERIFICATION` | Search Console → Settings → Ownership verification → HTML tag: the `content` value only | `apphosting.yaml` value |
+
+Set or change a secret with `firebase apphosting:secrets:set <secret-name>`, then start a new rollout so the site picks it up.
+
+**To rotate a key** (do it at once if a key leaks, otherwise once a year):
+
+1. Create the new key in the provider (Supabase: roll the service role key; Resend: create a new key; Cloudflare: rotate the Turnstile secret).
+2. Save it with `firebase apphosting:secrets:set <secret-name>`.
+3. Start a rollout and check `https://grittrix.com/api/health` returns `"ok": true`.
+4. Send a test enquiry from the contact page.
+5. Delete or revoke the old key in the provider.
+
+Never commit keys. `.env*` files are ignored by git except `.env.example`.
+
+## Monitoring and uptime alerts
+
+- **`/api/health`** answers `200 {"ok": true}` when the site is up and every lead service is configured, and `503` naming any missing service. It never shows key values.
+- **Uptime alerts (free):** in UptimeRobot or Better Stack, add two monitors with 5-minute checks and email or SMS alerts:
+  1. `https://grittrix.com/` (HTTP 200)
+  2. `https://grittrix.com/api/health` (keyword `"ok":true`)
+- **Lead failures:** the server logs `[leads] lead store failed`, `[leads] team notification failed` and `[leads] confirmation email failed`. In Google Cloud → Logging, create a log-based alert on `"[leads]"` so a failed save or email reaches you by email.
+- **Search:** check Search Console → Pages and Core Web Vitals once a month.
+
+## Monthly running cost
+
+Free tiers cover a company website at this traffic. Check each provider's pricing page before launch, as limits change.
+
+| Service | Plan | Cost |
+|---|---|---|
+| Firebase App Hosting (Cloud Run, Cloud Build) | Blaze, pay as you go. Free monthly allowance covers low traffic | about USD 0 to 5 |
+| Supabase | Free (500 MB database). Free projects pause after a week with no activity; Pro is USD 25 | USD 0 |
+| Resend | Free: 3,000 emails a month, 100 a day | USD 0 |
+| Cloudflare Turnstile | Free | USD 0 |
+| Google Analytics 4, Search Console | Free | USD 0 |
+| UptimeRobot | Free plan | USD 0 |
+| Domain grittrix.com | Yearly renewal | about USD 1 a month |
+| **Total** | | **about USD 1 to 6 a month** |
+
+Set a budget alert in Google Cloud → Billing → Budgets (for example USD 10) so a traffic spike never surprises you.
 
 ## Redirects
 
-Every retired URL returns a 301. The full list is in `next.config.js`.
+Every retired URL returns a 301 to its closest new page, so no old link or search result breaks. The list is in `next.config.js`; `npm run check:links` tests every entry.
 
 | Old | New |
 |---|---|
@@ -59,9 +152,22 @@ Every retired URL returns a 301. The full list is in `next.config.js`.
 | `/design-services`, `/hosting` | `/pricing` |
 | `/products/CORE` and the other retired product pages | `/products` |
 | Old `/services/*` slugs | The matching new service page |
+| `www.grittrix.com/*` | `grittrix.com/*` |
 
-## SEO
+## SEO and AI visibility
 
-- Per-page titles, descriptions, canonicals and social images: `opengraph-image.tsx` in each route.
-- JSON-LD types: Organization, WebSite, Service, FAQPage, SoftwareApplication, BreadcrumbList and JobPosting.
-- `/sitemap.xml`, `/robots.txt` (AI crawlers allowed) and `/llms.txt`.
+- Every page has its own title (`… | Grittrix`), description, H1, canonical URL and social image (`opengraph-image.tsx` in each route).
+- Structured data (JSON-LD): Organization (with `legalName`, founding year and every social profile in `sameAs`), WebSite, Service, FAQPage, SoftwareApplication per product, BreadcrumbList, ItemList and JobPosting.
+- `/sitemap.xml`, `/robots.txt` (GPTBot, ClaudeBot, PerplexityBot and Google-Extended allowed) and `/llms.txt`, a plain summary for AI assistants.
+- Search Console: set `NEXT_PUBLIC_GSC_VERIFICATION` to the token from the HTML-tag method. A GA4 ID (`G-…`) put there by mistake is ignored.
+
+## Launch checklist
+
+- [ ] Supabase project created and both migrations run
+- [ ] Resend domain verified, Turnstile widget created, all secrets set
+- [ ] `/api/health` returns `"ok": true` on the live site
+- [ ] Test enquiry from the contact page and the estimator: lead in Supabase, email in the inbox, auto-reply received
+- [ ] `npm run check:links -- https://grittrix.com` passes
+- [ ] Search Console verified, sitemap submitted
+- [ ] GA4 key events marked; uptime monitors and log alert set up
+- [ ] `responseTime` in `site.ts` set to the reply time you promise

@@ -10,7 +10,7 @@ import { pageMeta } from '@/lib/seo';
 import { site } from '@/lib/site';
 
 export const metadata = pageMeta({
-  title: 'About Grittrix Technologies: Software Company in Kampala, Uganda',
+  title: 'About Grittrix Technologies, Kampala, Uganda',
   description:
     'Grittrix Technologies is a software company in Kampala, Uganda, founded in 2025. We build websites, apps, business systems and AI products, and run our own.',
   path: '/about',
@@ -36,7 +36,7 @@ export default function AboutPage() {
         <div className="container grid gap-16 lg:grid-cols-2">
           <Reveal>
             <p className="eyebrow">Our mission</p>
-            <h2 className="mt-4 text-h2">Useful software, built in Uganda, that works for the people using it.</h2>
+            <h2 className="mt-4 text-h2">Software that works on the phones, networks and payment methods people here actually use.</h2>
           </Reveal>
           <Reveal delay={0.1} className="space-y-5 text-lg leading-relaxed text-muted-cream">
             <p>

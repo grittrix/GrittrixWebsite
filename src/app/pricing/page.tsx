@@ -53,7 +53,7 @@ export default function PricingPage() {
       <PageHero
         crumbs={crumbs}
         eyebrow="Pricing"
-        title="Clear prices for websites. Honest quotes for everything else."
+        title="Website prices on the page. Everything else quoted in writing."
         lead="Website packages have fixed starting prices. Custom software, apps, AI and training are quoted after a free consultation, in writing."
       />
 

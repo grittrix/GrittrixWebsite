@@ -49,7 +49,7 @@ export default function WorkPage() {
           </ul>
         </div>
       </section>
-      <CtaBand title="Your organisation could be next." lead="Tell us what you need. We reply with a plan, a price and a timeline." />
+      <CtaBand title="Want your site on this page?" lead="Tell us what you need. We reply with a plan, a price and a timeline." />
     </>
   );
 }

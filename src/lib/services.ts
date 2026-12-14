@@ -28,7 +28,7 @@ export const services: Service[] = [
     description:
       'Grittrix builds custom business software in Kampala, Uganda: inventory and POS systems, booking platforms, client portals, dashboards and integrations with Mobile Money and WhatsApp.',
     intro:
-      'Off-the-shelf tools rarely fit how a Ugandan business runs. We build systems around your real process, test them with your staff, and keep them running after launch.',
+      'StockDesk, our own point-of-sale system, handles customer credit, Mobile Money and selling offline, because that is how shops here run. We build client systems the same way: around your real process, tested with your staff, and kept running after launch.',
     forWho: [
       'Shops, wholesalers and multi-branch businesses that have outgrown books and spreadsheets',
       'Schools, clinics, NGOs and service companies that need one system for records, payments and reports',
@@ -52,7 +52,7 @@ export const services: Service[] = [
       },
       {
         q: 'Can it work with Mobile Money and WhatsApp?',
-        a: 'Yes. We regularly connect systems to Mobile Money, WhatsApp, SMS and email so customers can pay and get receipts the way they already do.',
+        a: 'Yes. StockDesk takes MTN MoMo and Airtel Money and sends receipts on WhatsApp, and PhinCart takes Mobile Money at checkout. We build the same into client systems.',
       },
       {
         q: 'Do you support the system after launch?',
@@ -69,7 +69,7 @@ export const services: Service[] = [
     description:
       'Website design and development in Kampala, Uganda. Mobile-first business websites, e-commerce and CMS sites with SEO set up from day one. Packages from UGX 570,000.',
     intro:
-      'Most of your visitors arrive on a phone, often on mobile data. We build websites that load fast, read clearly and make it easy to call, WhatsApp or buy.',
+      'Most of your visitors arrive on a phone, often on mobile data. We build websites that load fast, read clearly and make it easy to call, WhatsApp or buy, like PhinCart, Sikyomu Doctors Hospital and InStitchu.',
     forWho: [
       'Businesses that need a professional website that brings in enquiries',
       'Schools, hospitals, churches and NGOs that need to publish information people trust',
@@ -126,7 +126,7 @@ export const services: Service[] = [
     tech: ['React Native', 'TypeScript', 'Supabase', 'Firebase', 'Node.js'],
     outcome:
       'An app your customers or staff can install from the store and use on the phones they already have.',
-    proof: { label: 'See Nestly, our student marketplace', href: '/products' },
+    proof: { label: 'See Nestly, our mobile-first student marketplace', href: '/products' },
     faqs: [
       {
         q: 'Do you build for both Android and iOS?',

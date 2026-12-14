@@ -45,7 +45,7 @@ export default function FaqPage() {
           ))}
         </div>
       </section>
-      <CtaBand title="Still have a question?" lead="Ask us directly. We are happy to help." />
+      <CtaBand title="Still have a question?" lead="Message us on WhatsApp or email hello@grittrix.com and we will answer it." />
     </>
   );
 }

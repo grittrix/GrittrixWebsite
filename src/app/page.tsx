@@ -28,7 +28,7 @@ export default function HomePage() {
             <p className="eyebrow">We are Grittrix</p>
             <HeroHeadline className="mt-5" />
             <p className="lead mt-6 max-w-xl">
-              We design, build and run software from Kampala for clients in Uganda and around the world, including our own live products.
+              From Kampala, we build for clients like PhinCart in Uganda and InStitchu in Australia, and run our own products, from StockDesk shop tills to Grittrix Travel bookings.
             </p>
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
               <Magnetic className="block sm:inline-block">
@@ -70,7 +70,7 @@ export default function HomePage() {
           <SectionHeading
             eyebrow="Services"
             title="What we build for you"
-            lead="Everything a business needs to go digital, done properly, for clients in Uganda and beyond."
+            lead="The same stack and process we use on StockDesk, Grittrix Travel and Nestly, applied to your project."
           />
           <div className="mt-12">
             <ServicesGrid />
@@ -83,8 +83,8 @@ export default function HomePage() {
         <div className="container">
           <SectionHeading
             eyebrow="How we work"
-            title="A clear process, from first call to launch."
-            lead="You always know what is being built, what it costs and when it ships."
+            title="Scope, price and date in writing before we start."
+            lead="Then you see working software as it is built, not a big reveal at the end."
           />
           <div className="mt-14">
             <Process />
