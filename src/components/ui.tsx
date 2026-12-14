@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import type { Faq } from '@/lib/services';
-import { whatsappLink } from '@/lib/site';
+import { site, whatsappLink } from '@/lib/site';
 import { Magnetic, Reveal } from '@/components/motion';
 import { cn } from '@/lib/utils';
 
@@ -68,9 +68,8 @@ export function PageHero({
   children?: React.ReactNode;
 }) {
   return (
-    <section className="relative overflow-hidden bg-ink pb-16 pt-32 md:pb-24 md:pt-40">
-      <div className="grid-bg pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_at_top,black_30%,transparent_75%)]" aria-hidden="true" />
-      <div className="container relative">
+    <section className="border-b border-cream/10 bg-ink pb-16 pt-32 md:pb-24 md:pt-40">
+      <div className="container">
         {crumbs && <Breadcrumbs items={crumbs} />}
         <p className="eyebrow mt-6">{eyebrow}</p>
         <h1 className="mt-4 max-w-4xl text-display">{title}</h1>
@@ -124,38 +123,44 @@ export function FaqList({ faqs }: { faqs: Faq[] }) {
 }
 
 export function CtaBand({
-  title = 'Have a project in mind?',
+  title = 'Let’s digitalise your business.',
   lead = 'Tell us what you need. We reply with a plan, a price and a timeline.',
 }: {
   title?: string;
   lead?: string;
 }) {
   return (
-    <section className="relative overflow-hidden bg-ink py-24 md:py-32">
-      <div
-        className="pointer-events-none absolute left-1/2 top-1/2 h-[480px] w-[480px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-orange/20 blur-[120px]"
-        aria-hidden="true"
-      />
-      <div className="container relative text-center">
+    <section className="bg-orange text-ink">
+      <div className="container grid gap-12 py-20 md:py-28 lg:grid-cols-[1.4fr_1fr] lg:items-end">
         <Reveal>
-          <p className="eyebrow">Start a project</p>
-          <h2 className="mx-auto mt-4 max-w-3xl text-h2">{title}</h2>
-          <p className="lead mx-auto mt-5 max-w-xl">{lead}</p>
-          <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
-            <Magnetic>
-              <Link href="/estimate" className="btn-primary">
-                Start a project <span aria-hidden="true">→</span>
-              </Link>
-            </Magnetic>
-            <a
-              href={whatsappLink('Hello Grittrix, I would like to talk about a project.')}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-ghost"
-            >
-              <WhatsAppIcon /> Chat on WhatsApp
-            </a>
-          </div>
+          <h2 className="max-w-3xl text-[clamp(2.5rem,6vw,5rem)] font-extrabold leading-[0.98] tracking-[-0.04em]">{title}</h2>
+          <p className="mt-6 max-w-xl text-lg font-medium text-ink/80 md:text-xl">{lead}</p>
+        </Reveal>
+        <Reveal delay={0.1} className="flex flex-col gap-3">
+          <Magnetic>
+            <Link href="/estimate" className="btn w-full bg-ink text-cream hover:bg-ink-800">
+              Start a project <span aria-hidden="true">→</span>
+            </Link>
+          </Magnetic>
+          <a
+            href={whatsappLink('Hello Grittrix, I would like to talk about a project.')}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn w-full border-2 border-ink text-ink hover:bg-ink hover:text-cream"
+          >
+            <WhatsAppIcon /> Chat on WhatsApp
+          </a>
+          <p className="mt-2 text-center font-mono text-sm text-ink/80">
+            or call{' '}
+            {site.phones.map((p, i) => (
+              <span key={p.href}>
+                {i > 0 && ' · '}
+                <a href={p.href} className="font-semibold underline-offset-4 hover:underline">
+                  {p.label}
+                </a>
+              </span>
+            ))}
+          </p>
         </Reveal>
       </div>
     </section>

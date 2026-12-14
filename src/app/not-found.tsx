@@ -9,9 +9,8 @@ export const metadata: Metadata = {
 
 export default function NotFound() {
   return (
-    <section className="relative flex min-h-[80vh] items-center overflow-hidden bg-ink pb-20 pt-32">
-      <div className="grid-bg pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_at_center,black_20%,transparent_70%)]" aria-hidden="true" />
-      <div className="container relative">
+    <section className="flex min-h-[80vh] items-center bg-ink pb-20 pt-32">
+      <div className="container">
         <p className="font-mono text-sm text-orange">
           <span className="text-muted-ink">$</span> GET this-page <span className="text-cream/50">→</span> 404
         </p>

@@ -1,8 +1,8 @@
-import Image from 'next/image';
 import Link from 'next/link';
 import { products, type Product } from '@/lib/products';
 import { services } from '@/lib/services';
-import { work } from '@/lib/content';
+import { work, type Work } from '@/lib/content';
+import { BrowserFrame, hostOf } from '@/components/BrowserFrame';
 import { LiveBadge, SoonBadge } from '@/components/ui';
 import { Reveal, Tilt } from '@/components/motion';
 import { cn } from '@/lib/utils';
@@ -10,20 +10,19 @@ import { cn } from '@/lib/utils';
 export function ProductCard({ p, priority = false, large = false }: { p: Product; priority?: boolean; large?: boolean }) {
   return (
     <Tilt className="h-full">
-      <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-cream/10 bg-ink-900 transition-colors hover:border-orange/50">
-        <div className="relative aspect-[16/10] overflow-hidden border-b border-cream/10 bg-ink-800">
-          <Image
-            src={p.image}
-            alt={p.imageAlt}
-            fill
-            priority={priority}
-            sizes={large ? '(min-width: 1024px) 50vw, 100vw' : '(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw'}
-            className="object-cover object-top transition-transform duration-700 group-hover:scale-[1.03]"
-          />
-          <div className="absolute left-3 top-3">{p.url ? <LiveBadge /> : <SoonBadge />}</div>
-        </div>
-        <div className="flex flex-1 flex-col p-6">
-          <p className="font-mono text-xs uppercase tracking-widest text-muted-ink">{p.category}</p>
+      <article className="group relative flex h-full flex-col rounded-2xl border border-cream/10 bg-ink-900 p-3 transition-colors hover:border-orange/60 sm:p-4">
+        <BrowserFrame
+          src={p.image}
+          alt={p.imageAlt}
+          address={hostOf(p.url)}
+          priority={priority}
+          sizes={large ? '(min-width: 1024px) 600px, 92vw' : '(min-width: 1024px) 400px, (min-width: 640px) 46vw, 92vw'}
+        />
+        <div className="flex flex-1 flex-col px-2 pb-2 pt-6">
+          <div className="flex items-center justify-between gap-3">
+            <p className="font-mono text-xs text-muted-ink">{p.category}</p>
+            {p.url ? <LiveBadge /> : <SoonBadge />}
+          </div>
           <h3 className="mt-2 text-2xl font-bold tracking-tight">{p.name}</h3>
           <p className="mt-3 leading-relaxed text-cream/75">{p.purpose}</p>
           <ul className="mt-4 flex flex-wrap gap-2">
@@ -155,29 +154,87 @@ export function TechMarquee({ className }: { className?: string }) {
   );
 }
 
-export function WorkGrid() {
+export function WorkCard({ w, tone = 'dark', priority }: { w: Work; tone?: 'dark' | 'light'; priority?: boolean }) {
+  const dark = tone === 'dark';
   return (
-    <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-      {work.map((w, i) => (
-        <Reveal as="li" key={w.name} delay={(i % 4) * 0.06}>
-          <a href={w.url} target="_blank" rel="noopener" className="group block">
-            <div className="relative aspect-[16/10] overflow-hidden rounded-xl border border-ink/10 bg-white">
-              <Image
-                src={w.image}
-                alt={`${w.name} website`}
-                fill
-                sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
-                className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.04]"
-              />
-            </div>
-            <p className="mt-3 font-semibold group-hover:text-orange-deep">
-              {w.name} <span aria-hidden="true">↗</span>
-              <span className="sr-only">(opens in a new tab)</span>
-            </p>
-            <p className="font-mono text-xs uppercase tracking-wider text-muted-cream">{w.type}</p>
-          </a>
+    <a href={w.url} target="_blank" rel="noopener" className="group block">
+      <BrowserFrame
+        src={w.image}
+        alt={`${w.name} website, built by Grittrix`}
+        address={hostOf(w.url)}
+        tone={tone}
+        priority={priority}
+        sizes="(min-width: 1024px) 600px, 92vw"
+        className="transition-transform duration-500 group-hover:-translate-y-1"
+      />
+      <p className={cn('mt-5 font-mono text-xs', dark ? 'text-muted-ink' : 'text-muted-cream')}>
+        {w.sector} · {w.location}
+      </p>
+      <h3 className={cn('mt-1.5 text-xl font-bold tracking-tight', dark ? 'group-hover:text-orange' : 'group-hover:text-orange-deep')}>
+        {w.name} <span aria-hidden="true">↗</span>
+        <span className="sr-only">(opens in a new tab)</span>
+      </h3>
+      <p className={cn('mt-2 leading-relaxed', dark ? 'text-cream/70' : 'text-muted-cream')}>{w.summary}</p>
+    </a>
+  );
+}
+
+export function WorkGrid({ limit, tone = 'dark' }: { limit?: number; tone?: 'dark' | 'light' }) {
+  const items = limit ? work.slice(0, limit) : work;
+  return (
+    <ul className={cn('grid gap-x-8 gap-y-14 md:grid-cols-2', limit === 3 && 'lg:grid-cols-3')}>
+      {items.map((w, i) => (
+        <Reveal as="li" key={w.slug} delay={(i % 3) * 0.06}>
+          <WorkCard w={w} tone={tone} />
         </Reveal>
       ))}
     </ul>
+  );
+}
+
+// What building for Uganda means, shown only with features our products really have.
+const UGANDA = [
+  {
+    title: 'Pays the way Uganda pays',
+    body: 'Mobile Money built in, not bolted on. StockDesk takes MTN MoMo and Airtel Money; PhinCart takes Mobile Money, card or cash on delivery.',
+    proof: 'StockDesk · PhinCart',
+  },
+  {
+    title: 'Talks where customers already are',
+    body: 'Receipts and updates go out on WhatsApp, because that is where your customers read them.',
+    proof: 'StockDesk',
+  },
+  {
+    title: 'Keeps working when the network does not',
+    body: 'Sales are recorded offline and sync when the connection comes back. A dropped signal never stops the till.',
+    proof: 'StockDesk',
+  },
+  {
+    title: 'Runs on the phone you already have',
+    body: 'No special hardware. Our products run on everyday Android phones and computers, on mobile data.',
+    proof: 'StockDesk · Nestly · Grittrix Movies',
+  },
+];
+
+export function BuiltForUganda() {
+  return (
+    <ol className="grid border-t border-ink/15 md:grid-cols-2">
+      {UGANDA.map((u, i) => (
+        <Reveal
+          as="li"
+          key={u.title}
+          delay={(i % 2) * 0.08}
+          className={cn('border-b border-ink/15 py-10 md:py-12', i % 2 === 0 ? 'md:border-r md:pr-12' : 'md:pl-12')}
+        >
+          <p className="font-mono text-sm text-orange-deep">{String(i + 1).padStart(2, '0')}</p>
+          <h3 className="mt-4 text-2xl font-bold tracking-tight md:text-3xl">{u.title}</h3>
+          <p className="mt-3 max-w-md text-lg leading-relaxed text-muted-cream">{u.body}</p>
+          <p className="mt-5 inline-flex items-center gap-2 font-mono text-xs text-live-deep">
+            <span className="h-1.5 w-1.5 rounded-full bg-live-deep" aria-hidden="true" />
+            Live in {u.proof}
+          </p>
+        </Reveal>
+      ))}
+    </ol>
   );
 }

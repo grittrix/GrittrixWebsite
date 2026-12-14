@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { Logo } from '@/components/Logo';
+import { SocialIcons } from '@/components/SocialIcons';
 import { site, whatsappLink } from '@/lib/site';
 import { services } from '@/lib/services';
 import { liveProducts } from '@/lib/products';
@@ -37,6 +38,7 @@ export function Footer() {
           <ul className="mt-4 space-y-2.5 text-sm">
             {[
               ['/products', 'Products'],
+              ['/work', 'Client work'],
               ['/pricing', 'Pricing'],
               ['/estimate', 'Project estimator'],
               ['/about', 'About'],
@@ -61,11 +63,13 @@ export function Footer() {
                 {site.email}
               </a>
             </li>
-            <li>
-              <a href={site.phoneHref} className="text-cream/75 hover:text-orange">
-                {site.phone}
-              </a>
-            </li>
+            {site.phones.map((p) => (
+              <li key={p.href}>
+                <a href={p.href} className="text-cream/75 hover:text-orange">
+                  {p.label}
+                </a>
+              </li>
+            ))}
             <li>
               <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="text-cream/75 hover:text-orange">
                 WhatsApp us
@@ -75,15 +79,7 @@ export function Footer() {
               {site.city}, {site.country}
             </li>
           </ul>
-          <ul className="mt-6 flex flex-wrap gap-x-4 gap-y-2 text-sm" aria-label="Social media">
-            {site.socials.map((s) => (
-              <li key={s.label}>
-                <a href={s.href} target="_blank" rel="noopener noreferrer" className="text-cream/75 hover:text-orange">
-                  {s.label}
-                </a>
-              </li>
-            ))}
-          </ul>
+          <SocialIcons className="mt-6" size="h-8 w-8" />
         </div>
       </div>
       <div className="border-t border-cream/10">

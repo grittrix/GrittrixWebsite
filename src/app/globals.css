@@ -36,11 +36,19 @@
   .on-cream {
     @apply bg-cream text-ink;
   }
+  /* Section label: a short orange rule, then quiet mono text. */
   .eyebrow {
-    @apply font-mono text-xs uppercase tracking-[0.2em] text-orange;
+    @apply inline-flex items-center gap-3 font-mono text-[13px] tracking-wide text-cream/60;
+  }
+  .eyebrow::before {
+    content: '';
+    @apply block h-px w-8 bg-orange;
   }
   .on-cream .eyebrow {
-    @apply text-orange-deep;
+    @apply text-ink/60;
+  }
+  .on-cream .eyebrow::before {
+    @apply bg-orange-deep;
   }
   .lead {
     @apply text-lg leading-relaxed text-muted-ink md:text-xl;
@@ -77,11 +85,6 @@
   }
   .hairline > * + * {
     border-top: 1px solid color-mix(in srgb, currentColor 14%, transparent);
-  }
-  .grid-bg {
-    background-image: linear-gradient(rgba(245, 239, 224, 0.05) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(245, 239, 224, 0.05) 1px, transparent 1px);
-    background-size: 56px 56px;
   }
   .field {
     @apply mt-2 block w-full rounded-xl border border-ink/20 bg-white px-4 py-3 text-base text-ink placeholder:text-ink/40 focus:border-orange-deep focus:outline-none focus:ring-2 focus:ring-orange-deep/30;

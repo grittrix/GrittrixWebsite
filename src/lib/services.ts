@@ -85,7 +85,7 @@ export const services: Service[] = [
     tech: ['Next.js', 'React', 'Tailwind CSS', 'WordPress', 'Supabase'],
     outcome:
       'A website that loads quickly on a phone, shows up in search and turns visitors into calls and messages.',
-    proof: { label: 'See websites we have built', href: '/#work' },
+    proof: { label: 'See websites we have built', href: '/work' },
     faqs: [
       {
         q: 'How much does a website cost?',

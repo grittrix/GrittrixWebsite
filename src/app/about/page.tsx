@@ -88,7 +88,14 @@ export default function AboutPage() {
             {team.map((m, i) => (
               <Reveal as="li" key={m.name} delay={i * 0.06}>
                 <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-ink/10">
-                  <Image src={m.image} alt={`${m.name}, ${m.role}`} fill sizes="(min-width: 1024px) 20vw, (min-width: 640px) 50vw, 100vw" className="object-cover" />
+                  <Image
+                    src={m.image}
+                    alt={`${m.name}, ${m.role}`}
+                    fill
+                    sizes="(min-width: 1024px) 20vw, (min-width: 640px) 50vw, 100vw"
+                    className="object-cover"
+                    style={{ objectPosition: m.focus }}
+                  />
                 </div>
                 <h3 className="mt-4 text-lg font-bold">{m.name}</h3>
                 <p className="font-mono text-xs uppercase tracking-wider text-orange-deep">{m.role}</p>

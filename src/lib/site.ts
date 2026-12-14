@@ -7,6 +7,11 @@ export const site = {
   email: 'hello@grittrix.com',
   phone: '+256 756693840',
   phoneHref: 'tel:+256756693840',
+  // All phone lines, shown on Contact and in the footer.
+  phones: [
+    { label: '+256 756693840', href: 'tel:+256756693840', e164: '+256756693840' },
+    { label: '+256 742226839', href: 'tel:+256742226839', e164: '+256742226839' },
+  ],
   whatsapp: 'https://wa.me/256756693840',
   city: 'Kampala',
   country: 'Uganda',
@@ -24,6 +29,7 @@ export const site = {
     { label: 'Facebook', href: 'https://www.facebook.com/Grittrix/' },
     { label: 'Instagram', href: 'https://www.instagram.com/grittrix/' },
     { label: 'YouTube', href: 'https://www.youtube.com/@grittrix' },
+    { label: 'TikTok', href: 'https://www.tiktok.com/@grittrix' },
   ],
   gaId: process.env.NEXT_PUBLIC_GA_ID || 'G-TE9LW27EST',
   // The token from Search Console (HTML tag method), not the GA4 ID.
@@ -37,6 +43,7 @@ export function whatsappLink(text?: string) {
 export const nav = [
   { href: '/services', label: 'Services' },
   { href: '/products', label: 'Products' },
+  { href: '/work', label: 'Work' },
   { href: '/pricing', label: 'Pricing' },
   { href: '/about', label: 'About' },
   { href: '/careers', label: 'Careers' },

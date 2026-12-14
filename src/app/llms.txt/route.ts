@@ -3,6 +3,7 @@ import { products } from '@/lib/products';
 import { services } from '@/lib/services';
 import { websitePackages, formatUGX, formatUSD, toUGX } from '@/lib/pricing';
 import { site } from '@/lib/site';
+import { work } from '@/lib/content';
 
 export const dynamic = 'force-static';
 
@@ -13,7 +14,7 @@ export function GET() {
 
 - Website: ${site.url}
 - Email: ${site.email}
-- Phone and WhatsApp: ${site.phone}
+- Phone: ${site.phones.map((p) => p.label).join(', ')} (WhatsApp: ${site.phone})
 - Location: ${site.city}, ${site.country}
 - Founder and CEO: ${site.founder.name}
 - Registration: ${site.registration}
@@ -28,6 +29,10 @@ ${products
   .map((p) => `- ${p.name} (${p.category})${p.url ? `: ${p.url}` : ' (launching soon)'}. ${p.purpose}`)
   .join('\n')}
 
+## Client work
+
+${work.map((w) => `- ${w.name} (${w.sector}, ${w.location}): ${w.url}`).join('\n')}
+
 ## Pricing
 
 Website packages (prices in UGX at 1 USD = 3,800 UGX):
@@ -39,6 +44,7 @@ Custom software, mobile apps, AI solutions and digital training are quoted after
 
 - [Services](${site.url}/services)
 - [Products](${site.url}/products)
+- [Client work](${site.url}/work)
 - [Pricing](${site.url}/pricing)
 - [Project estimator](${site.url}/estimate)
 - [About](${site.url}/about)

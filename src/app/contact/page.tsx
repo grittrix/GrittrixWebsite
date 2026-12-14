@@ -1,6 +1,7 @@
 import { Suspense } from 'react';
 import Link from 'next/link';
 import { ContactForm } from '@/components/forms/ContactForm';
+import { SocialIcons } from '@/components/SocialIcons';
 import { JsonLd, PageHero, WhatsAppIcon } from '@/components/ui';
 import { breadcrumbSchema, graph } from '@/lib/schema';
 import { pageMeta } from '@/lib/seo';
@@ -62,16 +63,24 @@ export default function ContactPage() {
               </div>
               <div className="p-6">
                 <dt className="eyebrow">Phone</dt>
-                <dd className="mt-2">
-                  <a href={site.phoneHref} className="link text-lg">
-                    {site.phone}
-                  </a>
-                </dd>
+                {site.phones.map((p) => (
+                  <dd key={p.href} className="mt-2">
+                    <a href={p.href} className="link text-lg">
+                      {p.label}
+                    </a>
+                  </dd>
+                ))}
               </div>
               <div className="p-6">
                 <dt className="eyebrow">Location</dt>
                 <dd className="mt-2 text-lg">
                   {site.city}, {site.country}
+                </dd>
+              </div>
+              <div className="p-6">
+                <dt className="eyebrow">Follow us</dt>
+                <dd className="mt-3">
+                  <SocialIcons size="h-10 w-10" />
                 </dd>
               </div>
             </dl>

@@ -1,21 +1,75 @@
 // Portfolio, team, careers and FAQs.
 import type { Faq } from './services';
 
-export type Work = { name: string; type: string; url: string; image: string };
+export type Work = {
+  slug: string;
+  name: string;
+  sector: string;
+  location: string;
+  summary: string; // in the client's own words, from their site
+  url: string;
+  image: string;
+};
 
-// Client websites built by Grittrix, carried over from the previous site.
+// Client websites built by Grittrix. Summaries come from each live site.
 export const work: Work[] = [
-  { name: 'Sikyomu Doctors Hospital', type: 'Healthcare', url: 'https://www.sikyomudoctorshospital.com/', image: '/work/sikyomu.webp' },
-  { name: 'Institchu', type: 'E-commerce', url: 'https://institchu.com/', image: '/work/institchu.webp' },
-  { name: 'Songserm', type: 'Travel and booking', url: 'https://songserm.com/', image: '/work/songserm.webp' },
-  { name: 'Phincart', type: 'Marketplace', url: 'https://phincart.com/', image: '/work/phincart.webp' },
-  { name: 'Orchards of Hope Uganda', type: 'Children’s foundation', url: 'https://www.orchardsofhopeuganda.com/', image: '/work/orchards-of-hope.webp' },
-  { name: 'Wonder Christian Centre', type: 'Church', url: 'https://www.shapingdestinies.com/', image: '/work/wonder-christian-centre.webp' },
-  { name: 'Oasis Funeral Services', type: 'Services', url: 'https://www.oasisfuneralservices.com/', image: '/work/oasis-funeral-services.webp' },
-  { name: 'Pacifique Essence', type: 'Creative studio', url: 'https://pacifiqueessence.grittrix.com/', image: '/work/pacifique-essence.webp' },
+  {
+    slug: 'sikyomu',
+    name: 'Sikyomu Doctors Hospital',
+    sector: 'Healthcare',
+    location: 'Bulaga, Kampala',
+    summary: 'Outpatient, maternity, paediatric, dental and specialist care on Mityana Road. Patients can book appointments online.',
+    url: 'https://www.sikyomudoctorshospital.com/',
+    image: '/work/sikyomu.webp',
+  },
+  {
+    slug: 'phincart',
+    name: 'PhinCart',
+    sector: 'E-commerce',
+    location: 'Kampala',
+    summary: 'Fashion, perfumes, bags and watches, with delivery in Kampala and payment by Mobile Money, card or cash on delivery.',
+    url: 'https://phincart.com/',
+    image: '/work/phincart.webp',
+  },
+  {
+    slug: 'orchards-of-hope',
+    name: 'Orchards of Hope Children’s Foundation',
+    sector: 'Non-profit',
+    location: 'Uganda',
+    summary: 'A Christian non-profit transforming the lives of vulnerable and orphaned children through education, health and community empowerment.',
+    url: 'https://www.orchardsofhopeuganda.com/',
+    image: '/work/orchards-of-hope.webp',
+  },
+  {
+    slug: 'wonder-christian-centre',
+    name: 'Wonder Christian Centre',
+    sector: 'Church',
+    location: 'Kampala',
+    summary: 'A family church shaping destinies through worship, outreach, discipleship and community impact.',
+    url: 'https://www.shapingdestinies.com/',
+    image: '/work/wonder-christian-centre.webp',
+  },
+  {
+    slug: 'oasis-funeral-services',
+    name: 'Oasis Funeral Service',
+    sector: 'Services',
+    location: 'Kampala',
+    summary: 'Affordable, professional funeral assistance across Uganda, from arrangements to burial, with online booking.',
+    url: 'https://www.oasisfuneralservices.com/',
+    image: '/work/oasis-funeral-services.webp',
+  },
+  {
+    slug: 'pacifique-essence',
+    name: 'Pacifique Essence',
+    sector: 'Creative studio',
+    location: 'Kampala',
+    summary: 'A branding and visual storytelling studio: design, photography, videography, print and consulting under one roof.',
+    url: 'https://pacifiqueessence.grittrix.com/',
+    image: '/work/pacifique-essence.webp',
+  },
 ];
 
-export type Member = { name: string; role: string; bio: string; image: string; linkedin: string };
+export type Member = { name: string; role: string; bio: string; image: string; linkedin: string; focus: string };
 
 export const team: Member[] = [
   {
@@ -23,6 +77,7 @@ export const team: Member[] = [
     role: 'Founder and CEO',
     bio: 'Founded Grittrix and leads its products, clients and direction.',
     image: '/team/nkangi-disan.webp',
+    focus: '50% 30%',
     linkedin: 'https://www.linkedin.com/in/nkangi-disan-7ab2b62a9/',
   },
   {
@@ -30,6 +85,7 @@ export const team: Member[] = [
     role: 'Chief Technology Officer',
     bio: 'Leads engineering: architecture, cloud infrastructure and AI development.',
     image: '/team/lubega-mahad.webp',
+    focus: '35% 45%',
     linkedin: 'https://www.linkedin.com/in/mahad-ishaaq-lubega-021540322/',
   },
   {
@@ -37,6 +93,7 @@ export const team: Member[] = [
     role: 'System Architect',
     bio: 'Designs the technical architecture behind Grittrix products so they scale, stay secure and stay reliable.',
     image: '/team/kaboggoza-daniel.webp',
+    focus: '50% 35%',
     linkedin: 'https://www.linkedin.com/in/kaboggoza-daniel-8503bb274/',
   },
   {
@@ -44,6 +101,7 @@ export const team: Member[] = [
     role: 'Chief Operations Officer',
     bio: 'Runs delivery and operations, turning plans into shipped projects.',
     image: '/team/ashumbusha-emmanuel.webp',
+    focus: '50% 25%',
     linkedin: 'https://www.linkedin.com/in/ashumbusha-emmanuel-124059335/',
   },
   {
@@ -51,6 +109,7 @@ export const team: Member[] = [
     role: 'Chief Marketing Officer',
     bio: 'Leads brand and growth, and how Grittrix reaches clients across Uganda and beyond.',
     image: '/team/mugenyi-abaasi.webp',
+    focus: '45% 30%',
     linkedin: 'https://www.linkedin.com/in/mugenyi-abaasi-babbb0339/',
   },
 ];

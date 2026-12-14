@@ -1,8 +1,9 @@
 import Link from 'next/link';
 import { HeroPanel } from '@/components/home/HeroPanel';
-import { ProductGrid, ServicesGrid, Process, TechMarquee, WorkGrid } from '@/components/sections';
+import { BuiltForUganda, ProductGrid, ServicesGrid, Process, TechMarquee, WorkGrid } from '@/components/sections';
 import { CtaBand, FaqList, JsonLd, SectionHeading } from '@/components/ui';
 import { Magnetic } from '@/components/motion';
+import { hostOf } from '@/components/BrowserFrame';
 import { homeFaqs } from '@/lib/content';
 import { products, liveProducts } from '@/lib/products';
 import { faqSchema, graph, productSchema } from '@/lib/schema';
@@ -21,15 +22,10 @@ export default function HomePage() {
       <JsonLd data={graph(faqSchema(homeFaqs), ...products.map(productSchema))} />
 
       {/* Hero */}
-      <section className="relative overflow-hidden bg-ink pb-20 pt-32 md:pb-28 md:pt-40">
-        <div className="grid-bg pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_at_70%_40%,black_20%,transparent_70%)]" aria-hidden="true" />
-        <div className="container relative grid items-center gap-16 lg:grid-cols-[1.1fr_0.9fr]">
+      <section className="bg-ink pb-16 pt-28 md:pb-24 md:pt-36">
+        <div className="container grid items-center gap-14 lg:grid-cols-[1.05fr_0.95fr] lg:gap-10">
           <div>
-            <p className="inline-flex items-center gap-2 rounded-full border border-cream/15 px-3 py-1.5 font-mono text-xs text-cream/80">
-              <span className="h-2 w-2 animate-pulse-dot rounded-full bg-live" aria-hidden="true" />
-              Kampala, Uganda · {liveProducts.length} products live
-            </p>
-            <h1 className="mt-6 text-display">
+            <h1 className="text-[clamp(2.4rem,5.4vw,4.6rem)] font-extrabold leading-[1.02] tracking-[-0.04em]">
               Software company in Uganda building <span className="text-orange">websites, mobile apps and AI products.</span>
             </h1>
             <p className="lead mt-6 max-w-xl">
@@ -41,17 +37,31 @@ export default function HomePage() {
                   Start a project <span aria-hidden="true">→</span>
                 </Link>
               </Magnetic>
-              <Link href="#products" className="btn-ghost">
+              <Link href="/products" className="btn-ghost">
                 See our products
               </Link>
             </div>
           </div>
           <HeroPanel />
         </div>
+
+        {/* Live product addresses: real, clickable proof */}
+        <div className="container mt-16 md:mt-20">
+          <ul className="flex flex-wrap gap-x-8 gap-y-3 border-t border-cream/10 pt-6 font-mono text-sm" aria-label="Our live products">
+            {liveProducts.map((p) => (
+              <li key={p.slug}>
+                <a href={p.url!} target="_blank" rel="noopener" className="inline-flex items-center gap-2 text-cream/70 hover:text-orange">
+                  <span className="h-1.5 w-1.5 animate-pulse-dot rounded-full bg-live" aria-hidden="true" />
+                  {hostOf(p.url)}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
       </section>
 
-      {/* Live products */}
-      <section id="products" className="section scroll-mt-16 bg-ink">
+      {/* Products */}
+      <section id="products" className="section scroll-mt-16 border-t border-cream/10 bg-ink">
         <div className="container">
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <SectionHeading
@@ -98,22 +108,41 @@ export default function HomePage() {
         <TechMarquee className="mt-20 border-y border-cream/10" />
       </section>
 
-      {/* Proof: real client work */}
-      <section id="work" className="section on-cream scroll-mt-16">
+      {/* Proof 1: built for Uganda */}
+      <section className="section on-cream">
         <div className="container">
           <SectionHeading
-            eyebrow="Client work"
-            title="Websites we have built"
-            lead="Live sites for hospitals, shops, churches, foundations and service businesses."
+            eyebrow="Built for Uganda"
+            title="Digitalising Uganda, one business at a time."
+            lead="Software here has to work with Mobile Money, WhatsApp and patchy networks. Ours already does, in products people use today."
           />
-          <div className="mt-12">
-            <WorkGrid />
+          <div className="mt-14">
+            <BuiltForUganda />
+          </div>
+        </div>
+      </section>
+
+      {/* Proof 2: client work */}
+      <section className="section bg-ink">
+        <div className="container">
+          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+            <SectionHeading
+              eyebrow="Client work"
+              title="Live sites we have built for Ugandan organisations."
+              lead="A hospital, an online shop, a children’s foundation and more."
+            />
+            <Link href="/work" className="link shrink-0">
+              See all client work →
+            </Link>
+          </div>
+          <div className="mt-14">
+            <WorkGrid limit={3} />
           </div>
         </div>
       </section>
 
       {/* FAQ */}
-      <section className="section bg-ink">
+      <section className="section on-cream">
         <div className="container grid gap-12 lg:grid-cols-[1fr_1.6fr]">
           <SectionHeading eyebrow="FAQ" title="Questions we get asked" />
           <FaqList faqs={homeFaqs} />

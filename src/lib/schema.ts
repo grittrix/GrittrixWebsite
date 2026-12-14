@@ -14,18 +14,18 @@ export function organizationSchema() {
     url: site.url,
     logo: `${site.url}/icon.svg`,
     email: site.email,
-    telephone: '+256756693840',
+    telephone: site.phones.map((p) => p.e164),
     foundingLocation: `${site.city}, ${site.country}`,
     address: { '@type': 'PostalAddress', addressLocality: site.city, addressCountry: 'UG' },
     founder: { '@type': 'Person', name: site.founder.name, jobTitle: site.founder.role, url: site.founder.linkedin },
-    contactPoint: {
+    contactPoint: site.phones.map((p) => ({
       '@type': 'ContactPoint',
-      telephone: '+256756693840',
+      telephone: p.e164,
       email: site.email,
       contactType: 'sales',
       areaServed: ['UG', 'Worldwide'],
       availableLanguage: ['English'],
-    },
+    })),
     sameAs: site.socials.map((s) => s.href),
   };
 }
