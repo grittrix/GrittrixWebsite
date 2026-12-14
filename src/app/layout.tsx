@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: { default: 'Software Development Company in Uganda | Grittrix', template: '%s | Grittrix' },
   description:
-    'Grittrix is a software company in Kampala, Uganda building websites, mobile apps, business systems and AI products.',
+    'Grittrix is a software company in Kampala, Uganda building websites, mobile apps, business systems and AI products for clients in Uganda and worldwide.',
   applicationName: site.name,
   authors: [{ name: site.legalName, url: site.url }],
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1 } },

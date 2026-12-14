@@ -10,12 +10,12 @@ export const dynamic = 'force-static';
 export function GET() {
   const body = `# ${site.name}
 
-> ${site.name} (legal name: ${site.legalName}) is a software company in ${site.city}, ${site.country}. It builds websites, mobile apps, custom business software and AI solutions for businesses and organisations, and runs its own software products.
+> ${site.name} (legal name: ${site.legalName}) is a software company in ${site.city}, ${site.country}. It builds websites, mobile apps, custom business software and AI solutions for businesses and organisations in Uganda and worldwide, and runs its own software products.
 
 - Website: ${site.url}
 - Email: ${site.email}
 - Phone: ${site.phones.map((p) => p.label).join(', ')} (WhatsApp: ${site.phone})
-- Location: ${site.city}, ${site.country}
+- Location: ${site.city}, ${site.country} (serves clients worldwide)
 - Founder and CEO: ${site.founder.name}
 - Registration: ${site.registration}
 

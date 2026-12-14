@@ -7,9 +7,9 @@ import { pageMeta } from '@/lib/seo';
 import { site } from '@/lib/site';
 
 export const metadata = pageMeta({
-  title: 'Client Work: Websites Built in Uganda | Grittrix',
+  title: 'Client Work: Websites for Clients in Uganda and Worldwide | Grittrix',
   description:
-    'Live websites Grittrix has built for Ugandan organisations: Sikyomu Doctors Hospital, PhinCart, Orchards of Hope, Wonder Christian Centre, Oasis Funeral Service and Pacifique Essence.',
+    'Live websites Grittrix has built from Kampala for clients in Uganda, Australia and Thailand, including Sikyomu Doctors Hospital, InStitchu, Songserm, PhinCart and Orchards of Hope.',
   path: '/work',
 });
 
@@ -35,8 +35,8 @@ export default function WorkPage() {
       <PageHero
         crumbs={crumbs}
         eyebrow="Client work"
-        title="Live websites for Ugandan organisations."
-        lead="Hospitals, shops, foundations, churches and studios. Every project here is live today. Click through and use them."
+        title="Built in Kampala. Live around the world."
+        lead="A hospital, a custom tailor, a ferry operator, an online shop, a foundation, a church and more, in Uganda, Australia and Thailand. Every project here is live today. Click through and use them."
       />
       <section className="section bg-ink">
         <div className="container">

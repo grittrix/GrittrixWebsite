@@ -49,7 +49,7 @@ export function serviceSchema(s: Service) {
     description: s.description,
     url: `${site.url}/services/${s.slug}`,
     provider: { '@id': ORG_ID },
-    areaServed: [{ '@type': 'Country', name: 'Uganda' }, { '@type': 'City', name: 'Kampala' }],
+    areaServed: [{ '@type': 'City', name: 'Kampala' }, { '@type': 'Country', name: 'Uganda' }, { '@type': 'Place', name: 'Worldwide' }],
   };
 }
 

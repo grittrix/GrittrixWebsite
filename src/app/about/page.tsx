@@ -29,7 +29,7 @@ export default function AboutPage() {
         crumbs={crumbs}
         eyebrow="About Grittrix"
         title="A software company in Kampala that builds and runs real products."
-        lead={`${site.legalName} was founded by ${site.founder.name}. We build software for businesses and organisations, and we operate ${liveProducts.length} live products of our own.`}
+        lead={`${site.legalName} was founded by ${site.founder.name}. We build software for businesses and organisations in Uganda and around the world, and we operate ${liveProducts.length} live products of our own.`}
       />
 
       <section className="section on-cream">

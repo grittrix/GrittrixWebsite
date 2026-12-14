@@ -128,8 +128,8 @@ export default function HomePage() {
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <SectionHeading
               eyebrow="Client work"
-              title="Live sites we have built for Ugandan organisations."
-              lead="A hospital, an online shop, a children’s foundation and more."
+              title="Built in Kampala. Live around the world."
+              lead="A hospital in Kampala, a custom tailor in Australia, a ferry operator in Thailand, and more."
             />
             <Link href="/work" className="link shrink-0">
               See all client work →
