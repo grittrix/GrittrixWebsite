@@ -10,7 +10,7 @@ import { faqSchema, graph, productSchema } from '@/lib/schema';
 import { pageMeta } from '@/lib/seo';
 
 export const metadata = pageMeta({
-  title: 'Software Development Company in Uganda | Grittrix',
+  title: 'Software Development and Web Design Company in Uganda | Grittrix',
   description:
     'Grittrix is a software company in Kampala, Uganda. We build websites, mobile apps, business systems and AI products, and run our own: StockDesk, Grittrix Travel, Grittrix Movies and Nestly.',
   path: '/',

@@ -1,7 +1,7 @@
 import { notFound } from 'next/navigation';
 import { JobForm } from '@/components/forms/JobForm';
 import { JsonLd, PageHero } from '@/components/ui';
-import { jobs } from '@/lib/content';
+import { jobs, jobsPosted, jobsValidThrough } from '@/lib/content';
 import { breadcrumbSchema, graph } from '@/lib/schema';
 import { pageMeta } from '@/lib/seo';
 import { site } from '@/lib/site';
@@ -37,10 +37,14 @@ export default function ApplyPage({ params }: { params: { jobId: string } }) {
     title: job.title,
     description: `<p>${job.summary}</p><p>You will:</p><ul>${job.youWill.map((x) => `<li>${x}</li>`).join('')}</ul><p>We are looking for:</p><ul>${job.lookingFor.map((x) => `<li>${x}</li>`).join('')}</ul>`,
     employmentType: job.type === 'Contract' ? 'CONTRACTOR' : 'FULL_TIME',
-    hiringOrganization: { '@type': 'Organization', name: site.legalName, sameAs: site.url },
+    identifier: { '@type': 'PropertyValue', name: site.legalName, value: job.id },
+    hiringOrganization: { '@type': 'Organization', '@id': `${site.url}/#organization`, name: site.legalName, sameAs: site.url, logo: `${site.url}/logo.png` },
     jobLocationType: 'TELECOMMUTE',
     applicantLocationRequirements: { '@type': 'Country', name: 'Uganda' },
-    datePosted: '2026-12-13',
+    datePosted: jobsPosted,
+    validThrough: jobsValidThrough,
+    directApply: true,
+    url: `${site.url}/careers/apply/${job.id}`,
   };
 
   return (

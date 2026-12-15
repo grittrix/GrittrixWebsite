@@ -143,6 +143,11 @@ export type Job = {
   lookingFor: string[];
 };
 
+// Dates Google for Jobs shows. When roles are still open on the closing date,
+// move both dates forward; when a role is filled, remove it from the list.
+export const jobsPosted = '2026-12-13';
+export const jobsValidThrough = '2027-03-31T23:59:59+03:00';
+
 export const jobs: Job[] = [
   {
     id: 'software-engineer',

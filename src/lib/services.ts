@@ -64,7 +64,7 @@ export const services: Service[] = [
     slug: 'website-development',
     name: 'Website development',
     short: 'Fast, mobile-first websites for businesses, schools, churches and NGOs, set up to be found on Google.',
-    title: 'Website Development Company in Kampala, Uganda',
+    title: 'Website Design and Development Company in Uganda',
     h1: 'Website development in Kampala: fast, mobile-first sites that bring in enquiries.',
     description:
       'Website design and development in Kampala, Uganda. Mobile-first business websites, e-commerce and CMS sites with SEO set up from day one. Packages from UGX 570,000.',

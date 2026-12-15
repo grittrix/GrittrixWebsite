@@ -5,7 +5,7 @@ import { guides } from '@/lib/guides';
 import { site } from '@/lib/site';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const lastModified = new Date('2026-12-14');
+  const lastModified = new Date('2026-12-15');
   const page = (path: string, priority: number): MetadataRoute.Sitemap[number] => ({
     url: `${site.url}${path}`,
     lastModified,
