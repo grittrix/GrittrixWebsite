@@ -13,12 +13,16 @@ env:
     secret: supabase-service-role-key
   - variable: RESEND_API_KEY
     secret: resend-api-key
-  - variable: TURNSTILE_SECRET_KEY
-    secret: turnstile-secret-key
+  # Turnstile (bot check) is optional; forms work without it. To turn it on,
+  # create the secret, then uncomment these lines and the
+  # NEXT_PUBLIC_TURNSTILE_SITE_KEY lines further down.
+  # - variable: TURNSTILE_SECRET_KEY
+  #   secret: turnstile-secret-key
   - variable: IP_HASH_SALT
     secret: ip-hash-salt
   - variable: EMAIL_FROM
-    value: Grittrix <hello@grittrix.com>
+    # circle.grittrix.com is the domain verified in Resend.
+    value: Grittrix <hello@circle.grittrix.com>
   - variable: LEADS_TO
     value: hello@grittrix.com
   - variable: NEXT_PUBLIC_GA_ID

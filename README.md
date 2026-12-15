@@ -2,7 +2,7 @@
 
 Website of Grittrix Technologies, a software company in Kampala, Uganda.
 Next.js 14 (App Router), TypeScript, Tailwind CSS and Framer Motion, hosted on Firebase App Hosting.
-Leads go to Supabase and are emailed through Resend. Forms are protected by Cloudflare Turnstile.
+Leads go to Supabase and are emailed through Resend (sent from hello@circle.grittrix.com, the domain verified in Resend). Forms are protected by a honeypot, a rate limit and an origin check, plus Cloudflare Turnstile once its keys are added.
 
 - [Run it locally](#run-it-locally)
 - [Update content without code](#update-content-without-code)
@@ -27,7 +27,7 @@ npm run build && npm start   # production build on http://localhost:3000
 npm run check:links          # with the production build running: every link and redirect
 ```
 
-Without keys the site runs normally. Forms validate, and outside production Turnstile is skipped, but leads are only saved and emailed once the Supabase and Resend keys are set.
+Without keys the site runs normally. Forms validate, and Turnstile is skipped until its keys are set, but leads are only saved and emailed once the Supabase and Resend keys are set.
 
 ## Update content without code
 
@@ -192,7 +192,8 @@ The site does the on-page work. Ranking first for searches like "best software c
 ## Launch checklist
 
 - [ ] Supabase project created and both migrations run
-- [ ] Resend domain verified, Turnstile widget created, all secrets set
+- [ ] Secrets set: supabase-url, supabase-service-role-key, resend-api-key, ip-hash-salt (Turnstile optional, later)
+- [ ] `supabase/setup.sql` run (done for the current project)
 - [ ] `/api/health` returns `"ok": true` on the live site
 - [ ] Test enquiry from the contact page and the estimator: lead in Supabase, email in the inbox, auto-reply received
 - [ ] `npm run check:links -- https://grittrix.com` passes
