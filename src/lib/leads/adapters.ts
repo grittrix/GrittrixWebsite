@@ -48,8 +48,10 @@ async function supabaseRecentCount(ipHash: string) {
 async function verifyTurnstile(token: string, ip: string) {
   const secret = env('TURNSTILE_SECRET_KEY');
   if (!secret) {
-    // Allowed only outside production, so local development works without keys.
-    return process.env.NODE_ENV !== 'production';
+    // Not set up yet: let the lead through. The honeypot field, the rate limit
+    // and the origin check still apply. Add the keys to turn the check on.
+    if (process.env.NODE_ENV === 'production') console.warn('[leads] Turnstile is not configured; skipping the bot check');
+    return true;
   }
   if (!token) return false;
   const body = new URLSearchParams({ secret, response: token, remoteip: ip });
