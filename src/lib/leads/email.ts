@@ -52,7 +52,7 @@ function layout(inner: string) {
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:32px 16px">
 <table role="presentation" width="100%" style="max-width:560px;background:#ffffff;border-radius:16px" cellpadding="0" cellspacing="0">
 <tr><td style="background:#0A0A0A;border-radius:16px 16px 0 0;padding:20px 28px;color:#F5EFE0;font-size:20px;font-weight:bold">
-<span style="color:#FF6B1A">&#9679;</span> Grittrix</td></tr>
+<a href="${site.url}" style="text-decoration:none;color:#F5EFE0"><img src="${site.url}/email-logo.png" width="99" height="32" alt="Grittrix" style="display:block;border:0;outline:none;height:32px;width:99px;color:#F5EFE0;font-size:20px;font-weight:bold"></a></td></tr>
 <tr><td style="padding:28px">${inner}</td></tr>
 <tr><td style="padding:0 28px 28px;font-size:12px;color:#57534E">${escapeHtml(site.legalName)} · ${escapeHtml(site.city)}, ${escapeHtml(site.country)} · ${escapeHtml(site.email)} · ${escapeHtml(site.phone)}</td></tr>
 </table></td></tr></table></body></html>`;
