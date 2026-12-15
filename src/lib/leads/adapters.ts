@@ -4,6 +4,7 @@ import { createHash } from 'node:crypto';
 import type { Lead } from './schema';
 import type { LeadDeps } from './pipeline';
 import { confirmationEmail, teamEmail } from './email';
+import { EMAIL_LOGO_CID, EMAIL_LOGO_PNG_BASE64 } from './email-logo';
 import { site } from '@/lib/site';
 
 const env = (k: string) => process.env[k]?.trim() || '';
@@ -117,6 +118,8 @@ async function sendEmail(msg: { to: string; subject: string; html: string; text:
       subject: msg.subject,
       html: msg.html,
       text: msg.text,
+      // Logo travels inside the email, so it shows without "Display images".
+      attachments: [{ filename: 'grittrix-logo.png', content: EMAIL_LOGO_PNG_BASE64, content_id: EMAIL_LOGO_CID, content_type: 'image/png' }],
       ...(msg.replyTo ? { reply_to: msg.replyTo } : {}),
     }),
     cache: 'no-store',
