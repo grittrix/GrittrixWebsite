@@ -29,7 +29,7 @@ export function HeroHeadline({ className }: { className?: string }) {
   }, [reduce]);
 
   return (
-    <h1 className={cn('text-[clamp(2.3rem,9.4vw,3.6rem)] xl:text-[4.1rem] font-extrabold leading-[1.02] tracking-[-0.045em]', className)}>
+    <h1 className={cn('text-[clamp(2.3rem,9.4vw,3.6rem)] xl:text-[4.1rem] font-bold leading-[1.04] tracking-[-0.035em]', className)}>
       Software company in Uganda building{' '}
       {still ? (
         <span className="text-orange">websites, mobile apps and AI products.</span>

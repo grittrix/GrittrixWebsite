@@ -1,7 +1,7 @@
 import { Analytics } from '@/components/Analytics';
 import type { Metadata, Viewport } from 'next';
 import Script from 'next/script';
-import { Sora, JetBrains_Mono } from 'next/font/google';
+import { Inter, JetBrains_Mono } from 'next/font/google';
 import './globals.css';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
@@ -10,7 +10,8 @@ import { graph, organizationSchema, websiteSchema } from '@/lib/schema';
 import { site } from '@/lib/site';
 
 // next/font downloads these at build time and serves them from grittrix.com.
-const sora = Sora({ subsets: ['latin'], display: 'swap', variable: '--font-sora', weight: ['400', '500', '600', '700', '800'] });
+// Inter, variable with optical sizing: large headings use its tighter display cut automatically.
+const inter = Inter({ subsets: ['latin'], display: 'swap', variable: '--font-sans', axes: ['opsz'] });
 const mono = JetBrains_Mono({ subsets: ['latin'], display: 'swap', variable: '--font-mono', weight: ['400', '500'] });
 
 export const viewport: Viewport = {
@@ -32,7 +33,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${sora.variable} ${mono.variable}`}>
+    <html lang="en" className={`${inter.variable} ${mono.variable}`}>
       <body className="flex min-h-screen flex-col">
         {/* Without JavaScript, show scroll-reveal content instead of leaving it hidden. */}
         <noscript>

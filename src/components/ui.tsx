@@ -133,7 +133,7 @@ export function CtaBand({
     <section className="bg-orange text-ink">
       <div className="container grid gap-12 py-20 md:py-28 lg:grid-cols-[1.4fr_1fr] lg:items-end">
         <Reveal>
-          <h2 className="max-w-3xl text-[clamp(2.5rem,6vw,5rem)] font-extrabold leading-[0.98] tracking-[-0.04em]">{title}</h2>
+          <h2 className="max-w-3xl text-[clamp(2.5rem,6vw,5rem)] font-bold leading-[1] tracking-[-0.035em]">{title}</h2>
           <p className="mt-6 max-w-xl text-lg font-medium text-ink/80 md:text-xl">{lead}</p>
         </Reveal>
         <Reveal delay={0.1} className="flex flex-col gap-3">
