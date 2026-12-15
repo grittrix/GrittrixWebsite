@@ -1,4 +1,4 @@
-// GET /api/health: for uptime monitors (UptimeRobot, Better Stack, Google Cloud).
+// GET /api/health: for uptime monitors (UptimeRobot, Better Stack).
 // 200 when leads will be saved and emailed, 503 when they would not.
 // Checks that the leads table is reachable, not just that keys exist.
 // Names what is missing, never key values. Turnstile is reported but optional.

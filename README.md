@@ -1,7 +1,7 @@
 # grittrix.com
 
 Website of Grittrix Technologies, a software company in Kampala, Uganda.
-Next.js 14 (App Router), TypeScript, Tailwind CSS and Framer Motion, hosted on Firebase App Hosting.
+Next.js 14 (App Router), TypeScript, Tailwind CSS and Framer Motion, hosted on Vercel.
 Leads go to Supabase and are emailed through Resend (sent from hello@circle.grittrix.com, the domain verified in Resend). Forms are protected by a honeypot, a rate limit and an origin check, plus Cloudflare Turnstile once its keys are added.
 
 - [Run it locally](#run-it-locally)
@@ -47,12 +47,13 @@ Every fact on the site lives in one of these files in `src/lib/`. Change it ther
 
 ## Deploy
 
-The site runs on Firebase App Hosting, which builds and deploys from GitHub.
+The site runs on Vercel, which builds and deploys from GitHub (`grittrix/GrittrixWebsite`, branch `main`).
 
-- **Normal deploy:** push or merge to the live branch (set in Firebase console → App Hosting → your backend → Settings → Deployment). Each push starts a new rollout; it takes about 5 minutes.
-- **Roll back:** Firebase console → App Hosting → Rollouts → pick an earlier rollout → Roll out.
-- **First-time setup:** `firebase apphosting:backends:create`, connect the GitHub repo, choose the live branch, then set the secrets below.
-- `apphosting.yaml` holds runtime settings and the list of secrets. A deploy fails if a listed secret does not exist yet.
+- **First-time setup:** vercel.com → Add New → Project → import `grittrix/GrittrixWebsite`. Vercel detects Next.js; keep the default build settings. Add the environment variables below **before** the first deploy, then Deploy.
+- **Domain:** Project → Settings → Domains → add `grittrix.com` and `www.grittrix.com`, and set `grittrix.com` as primary (www redirects to it). Update the DNS records at your domain registrar as Vercel shows.
+- **Normal deploy:** push or merge to `main`. Each push builds and goes live in about 2 minutes. Every other branch and pull request gets its own preview link, where forms also work.
+- **Roll back:** Project → Deployments → pick an earlier deployment → ⋯ → Promote to Production (instant).
+- **After a deploy:** open `https://grittrix.com/api/health` (should be `"ok": true`) and run `npm run indexnow`.
 
 ## Forms and leads
 
@@ -68,7 +69,7 @@ Every form (contact, consultation, demo, project estimator, job application) pos
 
 **What each lead records** (Supabase table `leads`): timestamp, type, name, email, phone, company, message, service interest, form details (budget, timeline, role…), the page it was sent from, the first page of the visit, the referring site, UTM tags, a hashed IP and a status (`new`, `contacted`, `won`, `lost`, `spam`). Update the status in the Supabase table editor as you work each lead.
 
-**Database setup:** run both files in `supabase/migrations/` in order, in the Supabase SQL editor. Row Level Security is on with no public policies, so only the server can read or write leads.
+**Database setup:** paste `supabase/setup.sql` into the Supabase SQL editor and run it (already done for the current project). It combines the files in `supabase/migrations/`. Row Level Security is on with no public policies, so only the server can read or write leads.
 
 ## Analytics and cost per lead
 
@@ -93,35 +94,39 @@ The tags are kept for 90 days in the visitor's browser and saved with their lead
 
 ## Keys: set up and rotate
 
-| Key | Where to get it | Where it goes |
-|---|---|---|
-| `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` | Supabase → Project settings → API | Secrets `supabase-url`, `supabase-service-role-key` |
-| `RESEND_API_KEY` | resend.com → API keys (verify the grittrix.com domain first) | Secret `resend-api-key` |
-| `TURNSTILE_SECRET_KEY` | Cloudflare → Turnstile → your widget | Secret `turnstile-secret-key` |
-| `NEXT_PUBLIC_TURNSTILE_SITE_KEY` | Same widget (public) | `apphosting.yaml` value |
-| `IP_HASH_SALT` | Any long random string | Secret `ip-hash-salt` |
-| `NEXT_PUBLIC_GA_ID` | GA4 → Admin → Data streams | `apphosting.yaml` value |
-| `NEXT_PUBLIC_GSC_VERIFICATION` | Search Console → Settings → Ownership verification → HTML tag: the `content` value only | `apphosting.yaml` value |
+All keys go in Vercel → Project → Settings → Environment Variables. Tick **Production**, **Preview** and **Development** for each. Locally they live in `.env.local`, which git never uploads.
 
-Set or change a secret with `firebase apphosting:secrets:set <secret-name>`, then start a new rollout so the site picks it up.
+| Variable | Where to get it | Required |
+|---|---|---|
+| `SUPABASE_URL` | Supabase → Project settings → API → Project URL | Yes |
+| `SUPABASE_SERVICE_ROLE_KEY` | Supabase → Project settings → API keys → secret key (`sb_secret_…`). Mark it **Sensitive** in Vercel | Yes |
+| `RESEND_API_KEY` | resend.com → API keys. Mark it **Sensitive** | Yes |
+| `EMAIL_FROM` | `Grittrix <hello@circle.grittrix.com>` (circle.grittrix.com is the domain verified in Resend) | Yes |
+| `LEADS_TO` | `hello@grittrix.com` | Yes |
+| `IP_HASH_SALT` | Any long random string. Mark it **Sensitive** | Yes |
+| `NEXT_PUBLIC_GA_ID` | GA4 → Admin → Data streams (`G-TE9LW27EST`) | Yes |
+| `TURNSTILE_SECRET_KEY`, `NEXT_PUBLIC_TURNSTILE_SITE_KEY` | Cloudflare → Turnstile → add widget for grittrix.com | Optional: forms work without it; set both to turn the bot check on |
+| `NEXT_PUBLIC_GSC_VERIFICATION` | Search Console → Settings → Ownership verification → HTML tag: the `content` value only | When you verify Search Console |
+
+After adding or changing a variable, redeploy (Deployments → latest → ⋯ → Redeploy) so the site picks it up. `NEXT_PUBLIC_…` values are built into the pages, so they always need a redeploy.
 
 **To rotate a key** (do it at once if a key leaks, otherwise once a year):
 
-1. Create the new key in the provider (Supabase: roll the service role key; Resend: create a new key; Cloudflare: rotate the Turnstile secret).
-2. Save it with `firebase apphosting:secrets:set <secret-name>`.
-3. Start a rollout and check `https://grittrix.com/api/health` returns `"ok": true`.
+1. Create the new key in the provider (Supabase: create a new secret key; Resend: create a new key; Cloudflare: rotate the Turnstile secret).
+2. Replace the value in Vercel → Settings → Environment Variables, and in your `.env.local`.
+3. Redeploy and check `https://grittrix.com/api/health` returns `"ok": true`.
 4. Send a test enquiry from the contact page.
 5. Delete or revoke the old key in the provider.
 
-Never commit keys. `.env*` files are ignored by git except `.env.example`.
+Never commit keys. `.env*` files are ignored by git except `.env.example`, which must only hold blanks.
 
 ## Monitoring and uptime alerts
 
-- **`/api/health`** answers `200 {"ok": true}` when the site is up and every lead service is configured, and `503` naming any missing service. It never shows key values.
+- **`/api/health`** connects to the leads table and answers `200 {"ok": true}` when leads will be saved and emailed, or `503` naming what is wrong (`missing keys`, `table missing`, `unreachable`). It never shows key values.
 - **Uptime alerts (free):** in UptimeRobot or Better Stack, add two monitors with 5-minute checks and email or SMS alerts:
   1. `https://grittrix.com/` (HTTP 200)
   2. `https://grittrix.com/api/health` (keyword `"ok":true`)
-- **Lead failures:** the server logs `[leads] lead store failed`, `[leads] team notification failed` and `[leads] confirmation email failed`. In Google Cloud → Logging, create a log-based alert on `"[leads]"` so a failed save or email reaches you by email.
+- **Lead failures:** the server logs `[leads] lead store failed`, `[leads] team notification failed` and `[leads] confirmation email failed`. Find them in Vercel → Project → Logs (search `[leads]`). Every lead is still emailed if saving fails, and still saved if email fails.
 - **Search:** check Search Console → Pages and Core Web Vitals once a month.
 
 ## Monthly running cost
@@ -130,16 +135,16 @@ Free tiers cover a company website at this traffic. Check each provider's pricin
 
 | Service | Plan | Cost |
 |---|---|---|
-| Firebase App Hosting (Cloud Run, Cloud Build) | Blaze, pay as you go. Free monthly allowance covers low traffic | about USD 0 to 5 |
-| Supabase | Free (500 MB database). Free projects pause after a week with no activity; Pro is USD 25 | USD 0 |
+| Vercel | Pro, USD 20 a month per member. The free Hobby plan is for personal, non-commercial sites only, so a company site needs Pro | USD 20 |
+| Supabase | Free (500 MB database), shared with Grittrix Circle. Free projects pause after a week with no activity; Pro is USD 25 | USD 0 |
 | Resend | Free: 3,000 emails a month, 100 a day | USD 0 |
 | Cloudflare Turnstile | Free | USD 0 |
 | Google Analytics 4, Search Console | Free | USD 0 |
 | UptimeRobot | Free plan | USD 0 |
 | Domain grittrix.com | Yearly renewal | about USD 1 a month |
-| **Total** | | **about USD 1 to 6 a month** |
+| **Total** | | **about USD 21 a month** |
 
-Set a budget alert in Google Cloud → Billing → Budgets (for example USD 10) so a traffic spike never surprises you.
+In Vercel → Settings → Billing, set a spend limit so a traffic spike never surprises you.
 
 ## Redirects
 
@@ -192,7 +197,7 @@ The site does the on-page work. Ranking first for searches like "best software c
 ## Launch checklist
 
 - [ ] Supabase project created and both migrations run
-- [ ] Secrets set: supabase-url, supabase-service-role-key, resend-api-key, ip-hash-salt (Turnstile optional, later)
+- [ ] Vercel environment variables set (see Keys), domain added, first deploy done
 - [ ] `supabase/setup.sql` run (done for the current project)
 - [ ] `/api/health` returns `"ok": true` on the live site
 - [ ] Test enquiry from the contact page and the estimator: lead in Supabase, email in the inbox, auto-reply received
